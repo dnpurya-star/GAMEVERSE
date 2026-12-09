@@ -119,12 +119,29 @@ globe.pointOfView({lat:20,lng:15,altitude:2.25},0);
 window.addEventListener('resize',()=>globe.width(window.innerWidth).height(window.innerHeight));
 let seconds=1800,timer=null,started=false;
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-document.getElementById('startBtn').onclick=()=>{
- if(started){toast('شبیه‌سازی مسابقه در حال اجراست');return}
- started=true;document.getElementById('startBtn').textContent='● مسابقه در حال اجرا';
- timer=setInterval(()=>{if(seconds>0){seconds--;document.getElementById('clock').textContent=fmt(seconds)}else{clearInterval(timer);toast('زمان شبیه‌سازی تمام شد')}} ,1000);
- toast('شبیه‌سازی ۳۰ دقیقه‌ای آغاز شد');
-};
+document.addEventListener('DOMContentLoaded',()=>{
+ const startButton=document.getElementById('startBtn');
+ if(!startButton) return;
+ startButton.addEventListener('click',(event)=>{
+  event.preventDefault();
+  if(started){toast('شبیه‌سازی مسابقه در حال اجراست');return;}
+  started=true;
+  startButton.textContent='● مسابقه در حال اجرا';
+  startButton.disabled=true;
+  startButton.style.opacity='.75';
+  timer=setInterval(()=>{
+   if(seconds>0){
+    seconds--;
+    document.getElementById('clock').textContent=fmt(seconds);
+   }else{
+    clearInterval(timer);
+    startButton.textContent='پایان مسابقه';
+    toast('زمان شبیه‌سازی تمام شد');
+   }
+  },1000);
+  toast('شبیه‌سازی ۳۰ دقیقه‌ای آغاز شد');
+ });
+});
 document.getElementById('moveBtn').onclick=()=>{globe.controls().autoRotate=false;toast('برای انتخاب مقصد، روی یک کشور دیگر ضربه بزنید؛ حرکت واقعی در نسخه بعدی اضافه می‌شود')};
 document.getElementById('attackBtn').onclick=()=>toast(selected?'حمله آزمایشی به '+countryName(selected)+'؛ نتیجه نبرد هنوز شبیه‌سازی نشده است':'ابتدا یک کشور را روی کره انتخاب کنید');
 document.getElementById('colonizeBtn').onclick=()=>toast(selected?'حالت مستعمره برای '+countryName(selected)+' انتخاب شد (نمایشی)':'ابتدا یک کشور را انتخاب کنید');
