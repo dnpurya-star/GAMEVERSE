@@ -93,7 +93,8 @@
 <script>
 const toastEl=document.getElementById('toast');
 function toast(t){toastEl.textContent=t;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),2300)}
-if(typeof Globe!=='function'){toast('کتابخانه کره سه‌بعدی بارگذاری نشد؛ اینترنت یا فیلترشکن را بررسی کنید.');throw new Error('Globe.gl unavailable');}\nconst globe=Globe()(document.getElementById('globeViz'))
+if(typeof Globe!=='function'){toast('کتابخانه کره سه‌بعدی بارگذاری نشد؛ اینترنت یا فیلترشکن را بررسی کنید.');throw new Error('Globe.gl unavailable');}
+const globe=Globe()(document.getElementById('globeViz'))
  .globeImageUrl('//unpkg.com/three-globe/example/img/earth-night.jpg')
  .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
  .backgroundColor('#080a0f')
