@@ -2,153 +2,97 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#090b10">
 <title>WORLD DOMINATION | فرماندهی جهان</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#080a0f;--panel:rgba(15,19,28,.92);--line:rgba(255,255,255,.1);--red:#f04444;--gold:#e8bd62;--muted:#9ba5b5;--green:#57d69a}
-*{box-sizing:border-box}html,body{min-height:100%;background:#080a0f}body{margin:0;background:radial-gradient(ellipse at 50% 42%,#182333 0,#0b1019 48%,#050609 100%);color:#f4f6fb;font-family:Vazirmatn,Tahoma,sans-serif;overflow:hidden}
-#globeViz{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 45%,#172638 0,#0a101a 48%,#050609 78%)}
-#globeViz canvas{outline:none;background:transparent!important;display:block}
-.topbar{position:fixed;z-index:3;top:0;left:0;right:0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(4,6,10,.94),rgba(4,6,10,.25));pointer-events:none}
-.brand{pointer-events:auto}.brand strong{display:block;font-size:17px;letter-spacing:1.6px;color:#fff}.brand span{font-size:10px;color:var(--gold);letter-spacing:2px}
-.status{pointer-events:auto;display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);background:rgba(12,16,24,.8);border-radius:999px;padding:7px 11px;font-size:11px;color:#dce3ef;backdrop-filter:blur(12px)}.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:5px;box-shadow:0 0 10px var(--green)}
-.side{position:fixed;z-index:2;top:86px;right:14px;width:min(290px,calc(100vw - 28px));display:grid;gap:10px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;backdrop-filter:blur(16px);box-shadow:0 14px 40px #0007}
-.eyebrow{font-size:10px;color:var(--gold);letter-spacing:1.3px}.panel h2{font-size:16px;margin:3px 0 10px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#ffffff08;border:1px solid #ffffff0c;border-radius:11px;padding:9px}.stat b{display:block;font-size:17px;color:#fff}.stat small{color:var(--muted);font-size:10px}
-.command{position:fixed;z-index:3;left:14px;top:86px;width:min(250px,calc(100vw - 28px));display:grid;gap:10px}
-.btn{border:1px solid #ffffff20;background:linear-gradient(135deg,#252d3b,#111722);color:#fff;border-radius:12px;padding:11px 12px;font:700 12px Vazirmatn;cursor:pointer;width:100%;transition:.2s}
-.btn:active{transform:scale(.98)}.btn.primary{background:linear-gradient(135deg,#e84b42,#9e2029);border-color:#ff8177;box-shadow:0 8px 25px #d52d3538}.btn.gold{background:linear-gradient(135deg,#d9ad54,#8d6427);color:#17120a;border:0}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.selected{font-size:12px;color:#fff;margin-top:8px}.selected span{color:var(--gold)}
-.bottom{position:fixed;z-index:3;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;gap:10px;pointer-events:none}
-.bottom .panel,.bottom button{pointer-events:auto}.hint{font-size:10px;color:var(--muted);line-height:1.8}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:#d4dbea}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px}
-#toast{position:fixed;z-index:10;bottom:100px;left:50%;transform:translateX(-50%);background:#151c28;border:1px solid #ffffff20;padding:10px 15px;border-radius:12px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
-#toast.show{opacity:1}.modal{position:fixed;z-index:8;inset:0;background:#000a;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{width:min(360px,100%);background:#111722;border:1px solid #ffffff22;border-radius:18px;padding:20px;text-align:center}.modalbox h2{margin:0 0 8px;color:var(--gold)}.modalbox p{font-size:12px;color:#c0c8d5;line-height:1.9}
-@media(max-width:650px){.topbar{padding:10px}.brand strong{font-size:14px}.status .pill:nth-child(2){display:none}.side{top:auto;bottom:104px;right:10px;width:158px}.side .panel{padding:10px}.side .panel h2{font-size:13px}.stats{gap:5px}.stat{padding:6px}.stat b{font-size:14px}.command{top:72px;left:10px;width:145px}.command .panel{padding:9px}.command .btn{font-size:10px;padding:9px 5px}.bottom{bottom:8px;left:10px;right:10px}.bottom .panel{padding:9px}.hint{max-width:180px}.bottom .desktop{display:none}}
+:root{--bg:#080a0f;--panel:#111722;--line:#293547;--red:#ff343d;--gold:#e8b94f;--cyan:#59d8ed;--muted:#91a0b4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#172333 0,#080a0f 60%);color:#edf3fa;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #273244;background:#090d14eF;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:clamp(16px,4vw,23px)}.sub{font-size:10px;color:var(--muted);margin-top:5px}
+.pill{border:1px solid #714147;color:#ff858a;padding:7px 10px;border-radius:20px;font-size:11px}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:14px}
+.panel{background:linear-gradient(145deg,#141c29,#0d121b);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 35px #0006;overflow:hidden}
+.panelhead{padding:13px 15px;border-bottom:1px solid #263244;display:flex;justify-content:space-between;align-items:center}.panelhead b{font-size:13px}.muted{color:var(--muted);font-size:11px}
+#globeStage{height:390px;min-height:300px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#1a293a 0,#0a1019 56%,#080b11 100%)}
+.globe{width:min(72vw,330px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;border:1px solid #4d8193;box-shadow:inset -35px -10px 55px #000d,inset 14px 8px 35px #66d9ef22,0 0 35px #36c5e633,0 0 90px #2275a522;background:
+radial-gradient(ellipse at 35% 30%,#315f58 0 7%,transparent 8%),
+radial-gradient(ellipse at 58% 48%,#47785c 0 11%,transparent 12%),
+radial-gradient(ellipse at 27% 62%,#537b55 0 8%,transparent 9%),
+radial-gradient(ellipse at 68% 24%,#376b58 0 6%,transparent 7%),
+radial-gradient(ellipse at 50% 50%,#1b5369 0,#12364e 48%,#071725 72%);
+animation:turn 35s linear infinite}
+.globe:before{content:"";position:absolute;inset:-10%;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 37px,#7ad9ef35 38px 39px,transparent 40px 77px),repeating-linear-gradient(90deg,transparent 0 37px,#7ad9ef30 38px 39px,transparent 40px 77px);border-radius:50%;transform:scaleX(.48);box-shadow:inset 0 0 30px #6ce4ff22}
+.globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 35%,#fff2 48%,transparent 62%),radial-gradient(ellipse at 70% 55%,transparent 45%,#02060dbb 100%)}
+@keyframes turn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.orbit{position:absolute;width:min(88vw,400px);aspect-ratio:1;border:1px solid #57c8df44;border-radius:50%;transform:rotateX(68deg);pointer-events:none}
+.orbit:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 15px var(--red);top:12%;left:17%}
+.hud{position:absolute;inset:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.hud span{background:#07101bd9;border:1px solid #34485b;padding:7px 9px;border-radius:8px;font-size:10px}
+#globeStatus{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;color:#a8bacd;font-size:10px}
+.side{display:flex;flex-direction:column;gap:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.stat{background:#0b111a;border:1px solid #263548;border-radius:10px;padding:11px}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;margin-top:7px;font-size:19px;color:var(--gold)}
+.actions{padding:13px;display:grid;gap:9px}.btn{border:1px solid #45566b;background:linear-gradient(180deg,#253347,#151f2d);color:#f3f6fa;padding:13px 12px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;touch-action:manipulation}.btn:active{transform:scale(.98)}.btn.primary{background:linear-gradient(110deg,#b51e2b,#ed3941);border-color:#ff7277;box-shadow:0 5px 22px #ef283833}.btn.gold{background:linear-gradient(110deg,#76551c,#b58a32);border-color:#d5ae59}.btn:disabled{opacity:.55}
+.log{padding:12px;min-height:115px;font-size:11px;line-height:2;color:#b9c8d8}.log p{margin:0;border-bottom:1px solid #202b39;padding:3px 0}
+#match{display:none;padding:14px;border-top:1px solid #29384a}.timer{font-size:27px;font-weight:900;color:var(--red);text-align:center;direction:ltr}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172536;border:1px solid #55718b;color:white;padding:12px 16px;border-radius:12px;box-shadow:0 8px 30px #0009;display:none;z-index:20;text-align:center;max-width:90%;font-size:12px}
+footer{text-align:center;color:#64758a;font-size:10px;padding:5px 15px 22px}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:10px}.side{display:grid;grid-template-columns:1fr}.globe{width:min(70vw,290px)}#globeStage{height:340px}header{padding:12px}}
 </style>
 </head>
 <body>
-<div id="globeViz"></div><div id="globeFallback" style="position:fixed;z-index:0;inset:0;display:grid;place-items:center;pointer-events:none;color:#b9c9dc;font-size:12px;opacity:.0">در حال بارگذاری کره زمین سه‌بعدی…</div>
-<header class="topbar">
-  <div class="brand"><strong>WORLD DOMINATION</strong><span>GLOBAL WAR COMMAND</span></div>
-  <div class="status"><div class="pill"><i class="dot"></i> سامانه آماده</div><div class="pill">نسخه آزمایشی ۰.۱</div></div>
-</header>
-
+<header><div><div class="brand">🌐 WORLD DOMINATION</div><div class="sub">فرماندهی جهان • نسخه آزمایشی ۰.۲</div></div><div class="pill">● سیستم آماده</div></header>
+<main>
+<section class="panel">
+ <div class="panelhead"><b>نقشه زنده جهان</b><span class="muted">نمای استراتژیک سه‌بعدی</span></div>
+ <div id="globeStage">
+  <div class="orbit"></div><div class="globe" id="globe"></div>
+  <div class="hud"><span>🌍 زمین • نمای جهانی</span><span id="mapMode">حالت آماده‌سازی</span></div>
+  <div id="globeStatus">نمای گرافیکی آزمایشی فعال است؛ داده مرزهای دقیق کشورها در این نسخه بارگذاری نشده.</div>
+ </div>
+ <div id="match"><div class="muted" style="text-align:center">زمان باقی‌مانده مسابقه</div><div class="timer" id="timer">30:00</div></div>
+</section>
 <aside class="side">
-  <section class="panel">
-    <div class="eyebrow">IMPERIAL COMMAND</div>
-    <h2>👑 مرکز امپراتوری</h2>
-    <div class="stats">
-      <div class="stat"><b id="territory">۱</b><small>قلمرو تحت کنترل</small></div>
-      <div class="stat"><b id="army">۱۲,۰۰۰</b><small>نیروی نظامی</small></div>
-      <div class="stat"><b id="resources">۵,۰۰۰</b><small>منابع</small></div>
-      <div class="stat"><b id="rank">۱۰</b><small>رتبه آزمایشی</small></div>
-    </div>
-    <div class="selected" id="selectedCountry">کشور انتخاب‌شده: <span>هیچ‌کدام</span></div>
-  </section>
-  <section class="panel">
-    <div class="eyebrow">LIVE MATCH</div>
-    <h2>وضعیت مسابقه</h2>
-    <div class="stats">
-      <div class="stat"><b>۱۰۰</b><small>ظرفیت بازیکنان</small></div>
-      <div class="stat"><b id="clock">۳۰:۰۰</b><small>زمان مسابقه</small></div>
-    </div>
-  </section>
+ <section class="panel"><div class="panelhead"><b>وضعیت امپراتوری</b><span class="muted">بازیکن: شما</span></div>
+  <div class="stats">
+   <div class="stat"><small>کشورهای تحت کنترل</small><strong id="countries">۱</strong></div>
+   <div class="stat"><small>قدرت نظامی</small><strong id="power">۱۰۰</strong></div>
+   <div class="stat"><small>منابع</small><strong id="resources">۵۰۰</strong></div>
+   <div class="stat"><small>رتبه</small><strong style="font-size:14px">فرمانده</strong></div>
+  </div>
+ </section>
+ <section class="panel"><div class="panelhead"><b>مرکز فرماندهی</b><span class="muted">دستورهای امپراتور</span></div>
+  <div class="actions">
+   <button class="btn primary" id="startBtn" type="button">⚔️ شروع مسابقه ۱۰۰ نفره</button>
+   <button class="btn" id="attackBtn" type="button" disabled>🎯 صدور فرمان حمله آزمایشی</button>
+   <button class="btn" id="upgradeBtn" type="button" disabled>⬆️ ارتقای ساده ارتش (۱۰۰ منبع)</button>
+   <button class="btn gold" id="colonizeBtn" type="button" disabled>🏴 ایجاد مستعمره آزمایشی</button>
+  </div>
+ </section>
+ <section class="panel"><div class="panelhead"><b>گزارش عملیات</b><span class="muted">رویدادها</span></div><div class="log" id="log"><p>سیستم آماده است. برای آغاز، دکمه شروع مسابقه را بزن.</p></div></section>
 </aside>
-
-<aside class="command">
-  <section class="panel">
-    <div class="eyebrow">TACTICAL ORDERS</div>
-    <h2>پنل فرماندهی</h2>
-    <button class="btn primary" id="startBtn">▶ شروع شبیه‌سازی</button>
-    <div class="actions" style="margin-top:8px">
-      <button class="btn" id="moveBtn">➤ حرکت ارتش</button>
-      <button class="btn" id="attackBtn">⚔ حمله آزمایشی</button>
-      <button class="btn" id="colonizeBtn">⛏ مستعمره</button>
-      <button class="btn" id="controlBtn">👑 کنترل کامل</button>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="eyebrow">EMPEROR PROFILE</div>
-    <h2>امپراتور تازه‌وارد</h2>
-    <div class="hint">کشور شروع در این نمونه نمایشی به‌صورت آزمایشی تعیین می‌شود. برای مسابقه واقعی، تخصیص ۱۰۰ کشور یکتا باید سمت سرور انجام شود.</div>
-  </section>
-</aside>
-
-<footer class="bottom">
-  <section class="panel">
-    <div class="legend"><span><i style="background:#e64b4b"></i>قلمرو شما</span><span><i style="background:#e8bd62"></i>کشور انتخابی</span><span><i style="background:#56a8ff"></i>ارتش‌ها</span></div>
-    <div class="hint">کره را بکشید تا بچرخد؛ برای زوم از دو انگشت استفاده کنید؛ روی کشور ضربه بزنید.</div>
-  </section>
-  <button class="btn gold desktop" id="resetView">◎ بازنشانی دید</button>
-</footer>
-
-<div id="toast"></div>
-<div class="modal" id="modal"><div class="modalbox"><h2>WORLD DOMINATION</h2><p>این نسخه، نمونه اولیه رابط و کره سه‌بعدی است. مسابقه آنلاین ۱۰۰ نفره، حساب کاربری، نبرد هم‌زمان و ذخیره دائمی هنوز به سرور اختصاصی نیاز دارند.</p><button class="btn primary" id="closeModal">متوجه شدم</button></div></div>
-
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+</main>
+<footer>نسخه نمایشی رابط بازی — مسابقه آنلاین واقعی ۱۰۰ نفره و نقشه مرزهای دقیق هنوز به سرور و داده جغرافیایی نیاز دارد.</footer>
+<div id="toast" role="status"></div>
 <script>
-const toastEl=document.getElementById('toast');
-function toast(t){toastEl.textContent=t;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),2300)}
-if(typeof Globe!=='function'){toast('کتابخانه کره سه‌بعدی بارگذاری نشد؛ اینترنت یا فیلترشکن را بررسی کنید.');throw new Error('Globe.gl unavailable');}
-const globe=Globe()(document.getElementById('globeViz'))
- .globeImageUrl('//unpkg.com/three-globe/example/img/earth-night.jpg')
- .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
- .backgroundColor('#080a0f')
- .showAtmosphere(true).atmosphereColor('#a83a45').atmosphereAltitude(.19)
- .polygonAltitude(d=>d===selected?0.035:0.008)
- .polygonCapColor(d=>d===selected?'rgba(232,189,98,.78)': 'rgba(24,92,130,.20)')
- .polygonSideColor(()=> 'rgba(60,125,160,.12)')
- .polygonStrokeColor(()=> 'rgba(130,190,220,.62)')
- .onPolygonClick((poly)=>{selected=poly;document.getElementById('selectedCountry').innerHTML='کشور انتخاب‌شده: <span>'+countryName(poly)+'</span>';globe.polygonsData(countries);toast('کشور انتخاب شد: '+countryName(poly));});
-let countries=[],selected=null;
-function countryName(d){return d.properties?.name||'کشور ناشناس'}
-fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
- .then(r=>r.json()).then(data=>{
-   countries=topojson.feature(data,data.objects.countries).features;
-   globe.polygonsData(countries);
-   toast('مرز کشورهای جهان بارگذاری شد');
- }).catch(()=>toast('بارگذاری مرزها ناموفق بود؛ اتصال اینترنت را بررسی کنید.'));
-const armies=Array.from({length:18},(_,i)=>({lat:(Math.random()*130)-65,lng:(Math.random()*360)-180,size:.45,color:i%3===0?'#e64b4b':'#58aaff'}));
-globe.pointsData(armies).pointAltitude(.012).pointRadius(d=>d.size).pointColor(d=>d.color).pointsMerge(true);
-globe.controls().autoRotate=true;globe.controls().autoRotateSpeed=.35;globe.controls().enableDamping=true;
-globe.pointOfView({lat:20,lng:15,altitude:2.25},0);
-window.addEventListener('resize',()=>globe.width(window.innerWidth).height(window.innerHeight));
-let seconds=1800,timer=null,started=false;
-function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-document.addEventListener('DOMContentLoaded',()=>{
- const startButton=document.getElementById('startBtn');
- if(!startButton) return;
- startButton.addEventListener('click',(event)=>{
-  event.preventDefault();
-  if(started){toast('شبیه‌سازی مسابقه در حال اجراست');return;}
-  started=true;
-  startButton.textContent='● مسابقه در حال اجرا';
-  startButton.disabled=true;
-  startButton.style.opacity='.75';
-  timer=setInterval(()=>{
-   if(seconds>0){
-    seconds--;
-    document.getElementById('clock').textContent=fmt(seconds);
-   }else{
-    clearInterval(timer);
-    startButton.textContent='پایان مسابقه';
-    toast('زمان شبیه‌سازی تمام شد');
-   }
-  },1000);
-  toast('شبیه‌سازی ۳۰ دقیقه‌ای آغاز شد');
- });
+(function(){
+"use strict";
+var started=false,seconds=1800,timerHandle=null,countries=1,power=100,resources=500;
+function el(id){return document.getElementById(id)}
+function fa(n){return String(n).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[Number(d)]})}
+function log(message){var p=document.createElement("p");p.textContent="» "+message;el("log").prepend(p)}
+function toast(message){var t=el("toast");t.textContent=message;t.style.display="block";clearTimeout(toast.handle);toast.handle=setTimeout(function(){t.style.display="none"},2600)}
+function update(){el("countries").textContent=fa(countries);el("power").textContent=fa(power);el("resources").textContent=fa(resources)}
+function tick(){seconds--;var m=Math.floor(seconds/60),s=seconds%60;el("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(seconds<=0){clearInterval(timerHandle);timerHandle=null;started=false;log("مسابقه آزمایشی به پایان رسید.");toast("زمان مسابقه تمام شد.");el("startBtn").disabled=false;}}
+el("startBtn").addEventListener("click",function(){
+ if(started){toast("مسابقه در حال اجراست.");return}
+ started=true;seconds=1800;el("match").style.display="block";el("mapMode").textContent="مسابقه فعال";el("globeStatus").textContent="فرماندهی فعال شد؛ این نسخه شبیه‌سازی اولیه و تک‌نفره است.";
+ ["attackBtn","upgradeBtn","colonizeBtn"].forEach(function(id){el(id).disabled=false});
+ this.disabled=true;log("مسابقه آزمایشی آغاز شد. کشور شروع به‌صورت تصادفی شبیه‌سازی شده انتخاب شد.");toast("مسابقه شروع شد! فرماندهی آماده است.");timerHandle=setInterval(tick,1000);
 });
-document.getElementById('moveBtn').onclick=()=>{globe.controls().autoRotate=false;toast('برای انتخاب مقصد، روی یک کشور دیگر ضربه بزنید؛ حرکت واقعی در نسخه بعدی اضافه می‌شود')};
-document.getElementById('attackBtn').onclick=()=>toast(selected?'حمله آزمایشی به '+countryName(selected)+'؛ نتیجه نبرد هنوز شبیه‌سازی نشده است':'ابتدا یک کشور را روی کره انتخاب کنید');
-document.getElementById('colonizeBtn').onclick=()=>toast(selected?'حالت مستعمره برای '+countryName(selected)+' انتخاب شد (نمایشی)':'ابتدا یک کشور را انتخاب کنید');
-document.getElementById('controlBtn').onclick=()=>toast(selected?'حالت کنترل کامل برای '+countryName(selected)+' انتخاب شد (نمایشی)':'ابتدا یک کشور را انتخاب کنید');
-document.getElementById('resetView').onclick=()=>{globe.pointOfView({lat:20,lng:15,altitude:2.25},900);globe.controls().autoRotate=true};
-document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('show');
-setTimeout(()=>document.getElementById('modal').classList.add('show'),1800);
+el("attackBtn").addEventListener("click",function(){if(!started)return;countries++;resources+=60;log("عملیات حمله آزمایشی موفق بود؛ یک قلمرو به امپراتوری اضافه شد.");update();toast("یک قلمرو آزمایشی تصرف شد.");});
+el("upgradeBtn").addEventListener("click",function(){if(!started)return;if(resources<100){toast("منابع کافی نیست.");return}resources-=100;power+=25;log("ارتش ارتقا یافت؛ قدرت نظامی افزایش پیدا کرد.");update();toast("ارتقای ارتش انجام شد.");});
+el("colonizeBtn").addEventListener("click",function(){if(!started)return;if(resources<150){toast("برای ایجاد مستعمره ۱۵۰ منبع لازم است.");return}resources-=150;countries++;log("یک مستعمره آزمایشی ایجاد شد.");update();toast("مستعمره آزمایشی ایجاد شد.");});
+update();
+})();
 </script>
 </body>
 </html>
