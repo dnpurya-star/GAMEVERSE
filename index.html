@@ -1,97 +1,136 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090909"><title>استاد کلمات ۲.۰</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#090b10">
+<title>WORLD DOMINATION | فرماندهی جهان</title>
 <style>
-:root{--bg:#080808;--panel:#151313;--panel2:#201919;--red:#f04438;--red2:#a91f1b;--gold:#f6c85f;--gold2:#9b6b22;--cream:#fff2d1;--muted:#b9a99a;--green:#73d6a0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#54201a 0,#1b1010 28%,#090909 68%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}.app{max-width:520px;margin:auto;padding:14px 13px 28px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.brand{font-weight:1000;font-size:23px;text-shadow:0 2px 15px #e13b2d88}.brand span{color:var(--gold)}.topright{display:flex;gap:7px}.chip{background:linear-gradient(145deg,#2c2118,#15100e);border:1px solid #79552a;border-radius:20px;padding:8px 11px;color:var(--gold);font-size:12px}.iconbtn{width:39px;height:39px;border-radius:12px;background:#211817;border:1px solid #59312a;font-size:17px}
-.panel{background:linear-gradient(145deg,#211817,#121010);border:1px solid #59352b;border-radius:20px;box-shadow:0 10px 28px #0008,inset 0 1px #ffffff08}.screen{display:none}.screen.active{display:block}.homehero{padding:18px;text-align:center;position:relative;overflow:hidden}.homehero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d59b3c22;border-radius:50%;left:-70px;top:-95px;box-shadow:0 0 0 18px #d59b3c0c,0 0 0 38px #d59b3c08}.master{font-size:58px;line-height:1.2;filter:drop-shadow(0 5px 12px #f4bb4c33)}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1px}.homehero h1{font-size:25px;margin:6px 0}.homehero p{color:var(--muted);font-size:12px;line-height:1.9;margin:6px auto 15px;max-width:300px}.goldbtn{background:linear-gradient(100deg,#a91f1b,#e14b32 55%,#a91f1b);border:1px solid #f47c4c;border-radius:14px;padding:14px 20px;font-weight:bold;box-shadow:0 6px 18px #b72b1d44}.goldbtn:active,.navbtn:active,.tile:active{transform:scale(.98)}.secondary{background:#251a17;border:1px solid #76502b;border-radius:12px;padding:11px;color:var(--gold)}.homegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.tile{background:linear-gradient(145deg,#211a18,#151111);border:1px solid #52352b;border-radius:15px;padding:13px;text-align:right;min-height:85px}.tile .emoji{font-size:23px;display:block;margin-bottom:7px}.tile b{font-size:13px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 9px;font-size:14px}.sectiontitle span{color:var(--gold);font-size:11px}.daily{padding:13px;display:flex;align-items:center;gap:12px}.daily .big{font-size:28px}.daily p{margin:3px 0;color:var(--muted);font-size:11px}.daily button{margin-right:auto;white-space:nowrap;padding:9px 10px;font-size:11px}
-.gamehead{padding:14px;margin-bottom:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.leveltxt{font-weight:bold;font-size:16px}.leveltxt strong{color:var(--gold);font-size:22px}.progress{height:7px;background:#080707;border-radius:20px;margin-top:11px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#b92520,#f5bd52);box-shadow:0 0 10px #ed4d35;transition:width .25s}.muted{color:var(--muted);font-size:11px}.gameboard{padding:14px;min-height:205px}.targetwords{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:14px 0}.target{min-width:72px;text-align:center;padding:9px 7px;border-radius:9px;background:#0d0b0b;border:1px solid #493027;color:#9c897a;font-size:13px}.target.done{color:var(--green);border-color:#397e55;background:#102018}.target .blank{letter-spacing:2px;color:#786354}.answer{min-height:45px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:8px 0}.answer span{width:34px;height:39px;display:grid;place-items:center;background:#2c1a17;border:1px solid #9a4a31;border-radius:9px;color:var(--gold);font-size:20px}.answer span.empty{border-style:dashed;background:#130f0e;color:#614b3b}.msg{min-height:24px;text-align:center;color:var(--gold);font-size:12px;margin:5px 0}.letters{width:250px;height:220px;position:relative;margin:8px auto 12px;border-radius:50%;background:radial-gradient(circle,#2a1c17 0,#17100f 62%,#0b0909 68%);border:1px solid #71412c;box-shadow:inset 0 0 30px #a33b2222,0 0 25px #000}.letter{position:absolute;transform:translate(-50%,-50%);width:53px;height:53px;border-radius:50%;background:linear-gradient(145deg,#503022,#251713);border:1px solid #d18d43;color:#fff0d0;font-size:23px;font-weight:bold;box-shadow:0 4px 10px #0009,0 0 12px #e8a43c18}.letter.selected{background:linear-gradient(145deg,#a52b23,#5c1715);border:2px solid var(--gold);box-shadow:0 0 18px #ef5c32aa;color:#fff}.letter:disabled{opacity:.27;filter:grayscale(1)}.gameactions{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.gameactions button{padding:12px 5px;font-size:12px;border-radius:12px}.thinbtn{background:#211715;border:1px solid #63402c}.checkbtn{background:linear-gradient(100deg,#9d211c,#e04a30);border:1px solid #f1844c;font-weight:bold}.bottomnav{position:sticky;bottom:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:17px;padding:7px;background:#100d0deF;border:1px solid #513329;border-radius:17px;backdrop-filter:blur(12px)}.navbtn{background:transparent;color:#9f8c7e;padding:8px 3px;border-radius:11px;font-size:10px}.navbtn span{display:block;font-size:19px;margin-bottom:4px}.navbtn.active{background:#3a1c18;color:var(--gold);border:1px solid #7e3b2b}
-.maplist{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:13px}.stage{aspect-ratio:1;border-radius:12px;background:#1a1412;border:1px solid #52372b;color:#b9a99a;font-weight:bold}.stage.done{background:#173021;border-color:#4c9568;color:#8ee0a9}.stage.current{background:linear-gradient(145deg,#9f251e,#e0a13c);color:white;border-color:#ffd36c;box-shadow:0 0 13px #e3482f66}.stage:disabled{opacity:.38}.region{padding:13px;margin-bottom:10px}.region h3{margin:0 0 5px;font-size:14px;color:var(--gold)}.region p{margin:0;color:var(--muted);font-size:11px}
-.shopgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.shopitem{padding:16px;text-align:center}.shopitem .emoji{font-size:32px}.shopitem h3{font-size:14px;margin:8px}.shopitem p{color:var(--muted);font-size:11px;min-height:30px}.profile{padding:20px;text-align:center}.avatar{font-size:58px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{padding:12px 5px;background:#130f0e;border:1px solid #4b3027;border-radius:12px}.stat b{display:block;color:var(--gold);font-size:18px}.stat small{color:var(--muted);font-size:10px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modalbox{max-width:360px;width:100%;padding:22px;text-align:center;background:linear-gradient(145deg,#2a1a16,#120d0c);border:1px solid #bd7d3b;border-radius:20px;box-shadow:0 0 40px #d43a2533}.modalbox .em{font-size:48px}.modalbox h2{color:var(--gold);margin:8px}.modalbox p{color:#d3c0a8;font-size:13px;line-height:1.9}.modalbox button{margin-top:8px}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#2c1b15;border:1px solid #9b6534;color:var(--gold);padding:10px 15px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;white-space:nowrap}.toast.show{opacity:1}
-@media(max-width:360px){.brand{font-size:19px}.letters{transform:scale(.92);margin:-1px auto}.homehero h1{font-size:22px}}
-</style></head>
-<body><main class="app">
-<header class="top"><div class="brand">استاد <span>کلمات</span> <small style="font-size:9px;color:#b89a7b">۲.۰</small></div><div class="topright"><div class="chip">🪙 <b id="coinTop">۱۰۰</b></div><button class="iconbtn" id="settingsBtn">⚙️</button></div></header>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080a0f;--panel:rgba(15,19,28,.92);--line:rgba(255,255,255,.1);--red:#f04444;--gold:#e8bd62;--muted:#9ba5b5;--green:#57d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 35%,#19202d 0,#090c13 48%,#050609 100%);color:#f4f6fb;font-family:Vazirmatn,Tahoma,sans-serif;overflow:hidden}
+#globeViz{position:fixed;inset:0;z-index:0}
+#globeViz canvas{outline:none}
+.topbar{position:fixed;z-index:3;top:0;left:0;right:0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(4,6,10,.94),rgba(4,6,10,.25));pointer-events:none}
+.brand{pointer-events:auto}.brand strong{display:block;font-size:17px;letter-spacing:1.6px;color:#fff}.brand span{font-size:10px;color:var(--gold);letter-spacing:2px}
+.status{pointer-events:auto;display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);background:rgba(12,16,24,.8);border-radius:999px;padding:7px 11px;font-size:11px;color:#dce3ef;backdrop-filter:blur(12px)}.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:5px;box-shadow:0 0 10px var(--green)}
+.side{position:fixed;z-index:2;top:86px;right:14px;width:min(290px,calc(100vw - 28px));display:grid;gap:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;backdrop-filter:blur(16px);box-shadow:0 14px 40px #0007}
+.eyebrow{font-size:10px;color:var(--gold);letter-spacing:1.3px}.panel h2{font-size:16px;margin:3px 0 10px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#ffffff08;border:1px solid #ffffff0c;border-radius:11px;padding:9px}.stat b{display:block;font-size:17px;color:#fff}.stat small{color:var(--muted);font-size:10px}
+.command{position:fixed;z-index:3;left:14px;top:86px;width:min(250px,calc(100vw - 28px));display:grid;gap:10px}
+.btn{border:1px solid #ffffff20;background:linear-gradient(135deg,#252d3b,#111722);color:#fff;border-radius:12px;padding:11px 12px;font:700 12px Vazirmatn;cursor:pointer;width:100%;transition:.2s}
+.btn:active{transform:scale(.98)}.btn.primary{background:linear-gradient(135deg,#e84b42,#9e2029);border-color:#ff8177;box-shadow:0 8px 25px #d52d3538}.btn.gold{background:linear-gradient(135deg,#d9ad54,#8d6427);color:#17120a;border:0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.selected{font-size:12px;color:#fff;margin-top:8px}.selected span{color:var(--gold)}
+.bottom{position:fixed;z-index:3;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;gap:10px;pointer-events:none}
+.bottom .panel,.bottom button{pointer-events:auto}.hint{font-size:10px;color:var(--muted);line-height:1.8}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:#d4dbea}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px}
+#toast{position:fixed;z-index:10;bottom:100px;left:50%;transform:translateX(-50%);background:#151c28;border:1px solid #ffffff20;padding:10px 15px;border-radius:12px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}.modal{position:fixed;z-index:8;inset:0;background:#000a;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{width:min(360px,100%);background:#111722;border:1px solid #ffffff22;border-radius:18px;padding:20px;text-align:center}.modalbox h2{margin:0 0 8px;color:var(--gold)}.modalbox p{font-size:12px;color:#c0c8d5;line-height:1.9}
+@media(max-width:650px){.topbar{padding:10px}.brand strong{font-size:14px}.status .pill:nth-child(2){display:none}.side{top:auto;bottom:104px;right:10px;width:158px}.side .panel{padding:10px}.side .panel h2{font-size:13px}.stats{gap:5px}.stat{padding:6px}.stat b{font-size:14px}.command{top:72px;left:10px;width:145px}.command .panel{padding:9px}.command .btn{font-size:10px;padding:9px 5px}.bottom{bottom:8px;left:10px;right:10px}.bottom .panel{padding:9px}.hint{max-width:180px}.bottom .desktop{display:none}}
+</style>
+</head>
+<body>
+<div id="globeViz"></div>
+<header class="topbar">
+  <div class="brand"><strong>WORLD DOMINATION</strong><span>GLOBAL WAR COMMAND</span></div>
+  <div class="status"><div class="pill"><i class="dot"></i> سامانه آماده</div><div class="pill">نسخه آزمایشی ۰.۱</div></div>
+</header>
 
-<section class="screen active" id="home">
- <div class="panel homehero"><div class="master">🧙🏻‍♂️</div><div class="eyebrow">آکادمی واژه‌ها</div><h1>به آکادمی خوش اومدی!</h1><p>استاد پیر، راز ۵۰۰ مرحله را پنهان کرده. با هوش و دقتت همه واژه‌ها را پیدا کن.</p><button class="goldbtn" id="continueBtn">▶ ادامه ماجراجویی</button></div>
- <div class="homegrid">
-  <button class="tile" data-screen="map"><span class="emoji">🗺️</span><b>نقشه مراحل</b><small>۵۰۰ چالش در ۱۰ سرزمین</small></button>
-  <button class="tile" data-screen="shop"><span class="emoji">🏪</span><b>بازارچه سکه</b><small>راهنما و ابزار کمکی</small></button>
-  <button class="tile" id="dailyBtn"><span class="emoji">🎁</span><b>جایزه روزانه</b><small>هر روز یک هدیه تازه</small></button>
-  <button class="tile" id="missionBtn"><span class="emoji">📜</span><b>مأموریت‌ها</b><small>چالش‌های کوچک و جایزه</small></button>
- </div>
- <div class="sectiontitle">پیام استاد <span>راهنمای آکادمی</span></div>
- <div class="panel daily"><div class="big">🧙🏻‍♂️</div><div><b style="font-size:13px">«هر حرف، کلیدی برای یک راز است.»</b><p>آرام فکر کن؛ عجله همیشه جواب نیست.</p></div></div>
-</section>
+<aside class="side">
+  <section class="panel">
+    <div class="eyebrow">IMPERIAL COMMAND</div>
+    <h2>👑 مرکز امپراتوری</h2>
+    <div class="stats">
+      <div class="stat"><b id="territory">۱</b><small>قلمرو تحت کنترل</small></div>
+      <div class="stat"><b id="army">۱۲,۰۰۰</b><small>نیروی نظامی</small></div>
+      <div class="stat"><b id="resources">۵,۰۰۰</b><small>منابع</small></div>
+      <div class="stat"><b id="rank">۱۰</b><small>رتبه آزمایشی</small></div>
+    </div>
+    <div class="selected" id="selectedCountry">کشور انتخاب‌شده: <span>هیچ‌کدام</span></div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">LIVE MATCH</div>
+    <h2>وضعیت مسابقه</h2>
+    <div class="stats">
+      <div class="stat"><b>۱۰۰</b><small>ظرفیت بازیکنان</small></div>
+      <div class="stat"><b id="clock">۳۰:۰۰</b><small>زمان مسابقه</small></div>
+    </div>
+  </section>
+</aside>
 
-<section class="screen" id="game">
- <div class="panel gamehead"><div class="row"><button class="secondary" id="backHome">⌂ خانه</button><div class="leveltxt">مرحله <strong id="levelNo">۱</strong><span class="muted"> / ۵۰۰</span></div><div class="chip">🪙 <b id="coinGame">۱۰۰</b></div></div><div class="progress"><i id="progressBar"></i></div><div class="row" style="margin-top:7px"><span class="muted" id="regionName">سرزمین آغاز</span><span class="muted" id="foundCount">۰ / ۴ کلمه</span></div></div>
- <div class="panel gameboard"><div class="row"><b style="font-size:14px">واژه‌های پنهان را پیدا کن</b><span class="chip" id="stageType">🧩 عادی</span></div><div class="targetwords" id="targets"></div><div class="answer" id="answer"></div><div class="msg" id="gameMsg">روی حروف به ترتیب ضربه بزن.</div></div>
- <div class="letters" id="letters"></div>
- <div class="gameactions"><button class="thinbtn" id="shuffleBtn">🔀 چرخش حروف</button><button class="checkbtn" id="checkBtn">بررسی واژه ✓</button><button class="thinbtn" id="clearBtn">پاک کردن ⌫</button></div>
- <div class="homegrid" style="margin-top:10px"><button class="tile" id="hintBtn"><span class="emoji">💡</span><b>راهنمای استاد</b><small>۳۰ سکه</small></button><button class="tile" id="skipBtn"><span class="emoji">⏭️</span><b>رد کردن مرحله</b><small>۱۰۰ سکه</small></button></div>
-</section>
+<aside class="command">
+  <section class="panel">
+    <div class="eyebrow">TACTICAL ORDERS</div>
+    <h2>پنل فرماندهی</h2>
+    <button class="btn primary" id="startBtn">▶ شروع شبیه‌سازی</button>
+    <div class="actions" style="margin-top:8px">
+      <button class="btn" id="moveBtn">➤ حرکت ارتش</button>
+      <button class="btn" id="attackBtn">⚔ حمله آزمایشی</button>
+      <button class="btn" id="colonizeBtn">⛏ مستعمره</button>
+      <button class="btn" id="controlBtn">👑 کنترل کامل</button>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">EMPEROR PROFILE</div>
+    <h2>امپراتور تازه‌وارد</h2>
+    <div class="hint">کشور شروع در این نمونه نمایشی به‌صورت آزمایشی تعیین می‌شود. برای مسابقه واقعی، تخصیص ۱۰۰ کشور یکتا باید سمت سرور انجام شود.</div>
+  </section>
+</aside>
 
-<section class="screen" id="map"><div class="sectiontitle">نقشه آکادمی <span id="mapProgress">۰ / ۵۰۰</span></div><div id="regions"></div></section>
-<section class="screen" id="shop"><div class="sectiontitle">بازارچه استاد <span>ابزارهای کمکی</span></div><div class="shopgrid">
- <div class="panel shopitem"><div class="emoji">💡</div><h3>راهنمای کوچک</h3><p>یک واژه را آشکار می‌کند.</p><button class="secondary buy" data-item="hint">۳۰ 🪙</button></div>
- <div class="panel shopitem"><div class="emoji">🪙</div><h3>کیسه سکه</h3><p>۵۰ سکه رایگان آزمایشی.</p><button class="secondary buy" data-item="coins">دریافت هدیه</button></div>
- <div class="panel shopitem"><div class="emoji">🧭</div><h3>قطب‌نمای استاد</h3><p>حرف اول یک واژه را نشان می‌دهد.</p><button class="secondary buy" data-item="compass">۲۰ 🪙</button></div>
- <div class="panel shopitem"><div class="emoji">🛡️</div><h3>سپر اشتباه</h3><p>برای یک اشتباه جریمه نمی‌گیری.</p><button class="secondary buy" data-item="shield">۲۵ 🪙</button></div>
- </div><p class="muted" style="text-align:center;line-height:1.8">این نسخه آزمایشی است؛ خریدها با سکه‌های داخل بازی انجام می‌شوند و پرداخت واقعی ندارد.</p></section>
-<section class="screen" id="profile"><div class="panel profile"><div class="avatar">🧙🏻‍♂️</div><h2 style="color:var(--gold);margin:5px">شاگرد آکادمی</h2><p class="muted">راه دانایی از یک واژه شروع می‌شود.</p><div class="stats"><div class="stat"><b id="statLevel">۱</b><small>مرحله</small></div><div class="stat"><b id="statCoins">۱۰۰</b><small>سکه</small></div><div class="stat"><b id="statWords">۰</b><small>واژه کشف‌شده</small></div></div></div><div class="sectiontitle">تنظیمات بازی</div><div class="panel" style="padding:14px;display:grid;gap:10px"><button class="secondary" id="soundBtn">🔊 صدا: روشن</button><button class="secondary" id="resetBtn">🗑️ پاک کردن پیشرفت بازی</button></div></section>
+<footer class="bottom">
+  <section class="panel">
+    <div class="legend"><span><i style="background:#e64b4b"></i>قلمرو شما</span><span><i style="background:#e8bd62"></i>کشور انتخابی</span><span><i style="background:#56a8ff"></i>ارتش‌ها</span></div>
+    <div class="hint">کره را بکشید تا بچرخد؛ برای زوم از دو انگشت استفاده کنید؛ روی کشور ضربه بزنید.</div>
+  </section>
+  <button class="btn gold desktop" id="resetView">◎ بازنشانی دید</button>
+</footer>
 
-<nav class="bottomnav"><button class="navbtn active" data-screen="home"><span>🏠</span>خانه</button><button class="navbtn" data-screen="map"><span>🗺️</span>مراحل</button><button class="navbtn" data-screen="shop"><span>🏪</span>بازارچه</button><button class="navbtn" data-screen="profile"><span>👤</span>پروفایل</button></nav>
-</main><div class="toast" id="toast"></div>
-<div class="modal" id="modal"><div class="modalbox"><div class="em" id="modalEmoji">🏆</div><h2 id="modalTitle">آفرین!</h2><p id="modalText"></p><button class="goldbtn" id="modalOk">ادامه</button></div></div>
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="modalbox"><h2>WORLD DOMINATION</h2><p>این نسخه، نمونه اولیه رابط و کره سه‌بعدی است. مسابقه آنلاین ۱۰۰ نفره، حساب کاربری، نبرد هم‌زمان و ذخیره دائمی هنوز به سرور اختصاصی نیاز دارند.</p><button class="btn primary" id="closeModal">متوجه شدم</button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <script>
-const $=id=>document.getElementById(id), fa=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-const bank=[
-["باران",["باران","آبان","ناب","ران"]],["کتاب",["کتاب","تاب","بات","باک"]],["مدرسه",["مدرسه","درس","مرد","سرد"]],["دوستی",["دوستی","سود","دود","دوس"]],["ستاره",["ستاره","تار","راس","سار"]],["پرنده",["پرنده","پر","پدر","در"]],["بهار",["بهار","ابر","بار","راه"]],["شکلات",["شکلات","شال","کاش","لاش"]],["دریا",["دریا","یار","دار","دیر"]],["گلدان",["گلدان","دال","گال","دان"]],["پنجره",["پنجره","پر","جر","نر"]],["آسمان",["آسمان","نام","سام","آسا"]],["خورشید",["خورشید","خور","شیر","دور"]],["گلستان",["گلستان","گل","سنگ","سال"]],["بازیکن",["بازیکن","باز","بازی","نیک"]],["مهربان",["مهربان","مهر","بهر","رام"]],["دانشجو",["دانشجو","دانش","جان","شاد"]],["آرامش",["آرامش","آرام","رام","شام"]],["شیرینی",["شیرینی","شیر","نی","رین"]],["کامپیوتر",["کامپیوتر","کام","تیر","موتور"]],["ستون",["ستون","تون","سوت","نوت"]],["چراغ",["چراغ","چار","غار","راغ"]],["آینه",["آینه","آنی","نای","این"]],["قلمدان",["قلمدان","قلم","قدم","دلم"]],["نقاشی",["نقاشی","نقش","قاش","آشی"]],["مسافر",["مسافر","سفر","مار","سر"]],["آفتاب",["آفتاب","تاب","آب","فتا"]],["کارگاه",["کارگاه","کار","راه","گاه"]],["زندگی",["زندگی","زند","دین","گی"]],["گنجشک",["گنجشک","گنج","جنگ","کج"]],["پروانه",["پروانه","پرو","نوار","روان"]],["خاطره",["خاطره","خطر","تار","خار"]],["آزادی",["آزادی","آزاد","زیاد","دیر"]],["نارنج",["نارنج","نار","رنج","جان"]],["پنیر",["پنیر","پیر","پر","نی"]],["هندوانه",["هندوانه","هند","دانه","نهاد"]],["آبشار",["آبشار","آب","بار","شار"]],["موسیقی",["موسیقی","موسی","سیم","قوس"]],["فرهنگ",["فرهنگ","فر","رنگ","نفر"]],["آتش",["آتش","آش","تا","شت"]],["دستگاه",["دستگاه","دست","گاه","داد"]],["پاییز",["پاییز","پای","زیپ","یاد"]],["بهشت",["بهشت","به","شب","تب"]],["کوهستان",["کوهستان","کوه","توان","هوا"]],["مبارزه",["مبارزه","باز","راز","زبر"]],["خوشحال",["خوشحال","خوش","حال","شال"]],["پیشرفت",["پیشرفت","پیش","رفت","شیر"]],["قهرمان",["قهرمان","قهر","مهر","رام"]],["دانایی",["دانایی","دانا","آنی","یاد"]]
-];
-const regions=["دهکده دانایی","باغ واژه‌ها","قلعه سرخ","جنگل رازها","کوهستان حکمت","شهرستان معما","سرزمین آینه‌ها","دشت طلایی","قصر استاد","قله دانایی"];
-let state={level:1,coins:100,solved:[],daily:"",sound:true,bonus:0};
-try{state={...state,...JSON.parse(localStorage.getItem("ostadWords2")||"{}")}}catch(e){}
-state.level=Math.max(1,Math.min(500,state.level||1));state.coins=state.coins??100;
-let found=[],chosen=[],letterOrder=[];
-function save(){localStorage.setItem("ostadWords2",JSON.stringify(state));updateTop()}
-function updateTop(){$("coinTop").textContent=fa(state.coins);$("coinGame").textContent=fa(state.coins);$("statLevel").textContent=fa(state.level);$("statCoins").textContent=fa(state.coins);$("statWords").textContent=fa(state.solved.length);$("mapProgress").textContent=fa(state.level-1)+" / ۵۰۰"}
-function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
-function modal(title,text,emoji="🏆",cb){$("modalTitle").textContent=title;$("modalText").textContent=text;$("modalEmoji").textContent=emoji;$("modal").classList.add("show");$("modalOk").onclick=()=>{$("modal").classList.remove("show");if(cb)cb()}}
-function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));if(id==="map")buildMap();if(id==="profile")updateTop()}
-document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>show(b.dataset.screen));
-function current(){return bank[(state.level-1)%bank.length]}
-function regionIndex(){return Math.floor((state.level-1)/50)}
-function renderGame(){
- const p=current();found=[];chosen=[];letterOrder=[...p[0]];
- $("levelNo").textContent=fa(state.level);$("progressBar").style.width=((state.level-1)/500*100)+"%";$("regionName").textContent=regions[regionIndex()];
- $("stageType").textContent=state.level%10===0?"💣 چالش ویژه":state.level%5===0?"🔎 راز مخفی":"🧩 عادی";
- $("foundCount").textContent=fa(0)+" / "+fa(p[1].length)+" کلمه";
- $("targets").innerHTML=p[1].map((w,i)=>`<div class="target" id="target${i}"><span class="blank">${"＿".repeat(Math.min(w.length,5))}</span></div>`).join("");
- renderAnswer();makeLetters();$("gameMsg").textContent="روی حروف به ترتیب ضربه بزن؛ بعد بررسی واژه را بزن.";
- updateTop();show("game")
-}
-function makeLetters(){const wheel=$("letters");wheel.innerHTML="";let chars=[...letterOrder];let cx=125,cy=110,rx=91,ry=82;chars.forEach((c,i)=>{let a=-Math.PI/2+2*Math.PI*i/chars.length;let b=document.createElement("button");b.className="letter";b.textContent=c;b.style.left=(cx+Math.cos(a)*rx)+"px";b.style.top=(cy+Math.sin(a)*ry)+"px";b.onclick=()=>choose(i,c,b);wheel.appendChild(b)})}
-function choose(i,c,b){if(b.disabled)return;chosen.push({i,c});b.classList.add("selected");b.disabled=true;renderAnswer();$("gameMsg").textContent="ادامه بده..."}
-function renderAnswer(){$("answer").innerHTML=Array.from({length:Math.max(3,chosen.length)},(_,i)=>`<span class="${chosen[i]?"":"empty"}">${chosen[i]?.c||""}</span>`).join("")}
-function clearChoice(){chosen=[];document.querySelectorAll(".letter").forEach(b=>{b.disabled=false;b.classList.remove("selected")});renderAnswer()}
-function checkWord(){if(!chosen.length){toast("اول چند حرف انتخاب کن!");return}let word=chosen.map(x=>x.c).join("");let p=current();if(p[1].includes(word)&&!found.includes(word)){found.push(word);state.solved.push(word);state.coins+=5;let ix=p[1].indexOf(word);$("target"+ix).classList.add("done");$("target"+ix).textContent=word;$("foundCount").textContent=fa(found.length)+" / "+fa(p[1].length)+" کلمه";$("gameMsg").textContent="درست بود! ۵ سکه جایزه گرفتی ✨";save();if(found.length===p[1].length){setTimeout(()=>completeLevel(),550)}}else if(found.includes(word))$("gameMsg").textContent="این واژه را قبلاً پیدا کردی!";else $("gameMsg").textContent="این واژه در جواب‌ها نیست؛ دوباره امتحان کن 😈";clearChoice()}
-function completeLevel(){if(state.level%10===0){state.coins+=30;save();modal("چالش ویژه را بردی!","۳۰ سکه جایزه گرفتی. استاد به پیشرفتت افتخار می‌کند.","👑",advance)}else modal("آفرین، شاگرد دانا!","همه واژه‌ها را پیدا کردی و ۵ سکه برای هر واژه گرفتی.","🏆",advance)}
-function advance(){if(state.level===500){modal("افسانه آکادمی!","تو هر ۵۰۰ مرحله را فتح کردی. به پایان نسخه اول رسیدی!","👑",()=>{state.level=1;state.solved=[];save();renderGame()});return}state.level++;save();renderGame()}
-$("checkBtn").onclick=checkWord;$("clearBtn").onclick=clearChoice;$("shuffleBtn").onclick=()=>{letterOrder=[...letterOrder].sort(()=>Math.random()-.5);makeLetters();clearChoice();toast("حروف جابه‌جا شدند")};
-$("hintBtn").onclick=()=>{let w=current()[1].find(x=>!found.includes(x));if(!w){toast("همه واژه‌ها پیدا شدند");return}if(state.coins<30){toast("سکه کافی نداری");return}state.coins-=30;found.push(w);state.solved.push(w);let ix=current()[1].indexOf(w);$("target"+ix).classList.add("done");$("target"+ix).textContent=w;$("foundCount").textContent=fa(found.length)+" / "+fa(current()[1].length)+" کلمه";save();toast("استاد واژه «"+w+"» را آشکار کرد");if(found.length===current()[1].length)setTimeout(completeLevel,500)};
-$("skipBtn").onclick=()=>{if(state.coins<100){toast("برای رد مرحله ۱۰۰ سکه لازم داری");return}modal("رد کردن مرحله؟","۱۰۰ سکه از دست می‌دهی. مطمئنی؟","⏭️",()=>{state.coins-=100;advance()})};
-function buildMap(){let el=$("regions");el.innerHTML="";for(let r=0;r<10;r++){let start=r*50+1;let box=document.createElement("div");box.className="panel region";box.innerHTML=`<h3>🏰 ${regions[r]}</h3><p>مراحل ${fa(start)} تا ${fa(start+49)}</p><div class="maplist" id="map${r}"></div>`;el.appendChild(box);let grid=box.querySelector(".maplist");for(let j=0;j<50;j++){let n=start+j,b=document.createElement("button");b.className="stage"+(n<state.level?" done":n===state.level?" current":"");b.textContent=fa(n);b.disabled=n>state.level;b.onclick=()=>{state.level=n;save();renderGame()};grid.appendChild(b)}}}
-$("continueBtn").onclick=renderGame;$("backHome").onclick=()=>show("home");
-$("dailyBtn").onclick=()=>{let today=new Date().toLocaleDateString("en-CA");if(state.daily===today){toast("جایزه امروز را قبلاً گرفتی!");return}state.daily=today;state.coins+=25;save();modal("هدیه روزانه!","۲۵ سکه به کیف تو اضافه شد. فردا دوباره سر بزن.","🎁")};
-$("missionBtn").onclick=()=>modal("مأموریت روزانه","سه واژه پیدا کن و ۱۵ سکه جایزه بگیر. (در نسخه بعد مأموریت‌ها پیشرفت زنده خواهند داشت.)","📜");
-document.querySelectorAll(".buy").forEach(b=>b.onclick=()=>{let item=b.dataset.item;if(item==="coins"){state.coins+=50;save();toast("۵۰ سکه هدیه گرفتی!");return}let cost=item==="hint"?30:item==="compass"?20:25;if(state.coins<cost){toast("سکه کافی نداری");return}state.coins-=cost;save();toast("ابزار خریداری شد؛ هنگام بازی از راهنمای استاد استفاده کن.")});
-$("settingsBtn").onclick=()=>show("profile");$("soundBtn").onclick=()=>{state.sound=!state.sound;$("soundBtn").textContent=state.sound?"🔊 صدا: روشن":"🔇 صدا: خاموش";save()};
-$("resetBtn").onclick=()=>modal("پاک کردن پیشرفت؟","تمام مراحل و سکه‌ها از این دستگاه پاک می‌شود. برای شروع دوباره تأیید کن.","⚠️",()=>{state={level:1,coins:100,solved:[],daily:"",sound:true};save();renderGame();show("home")});
-updateTop();$("soundBtn").textContent=state.sound?"🔊 صدا: روشن":"🔇 صدا: خاموش";
-</script></body></html>
+const toastEl=document.getElementById('toast');
+function toast(t){toastEl.textContent=t;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),2300)}
+const globe=Globe()(document.getElementById('globeViz'))
+ .globeImageUrl('//unpkg.com/three-globe/example/img/earth-night.jpg')
+ .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
+ .backgroundColor('rgba(0,0,0,0)')
+ .showAtmosphere(true).atmosphereColor('#a83a45').atmosphereAltitude(.19)
+ .polygonAltitude(d=>d===selected?0.035:0.008)
+ .polygonCapColor(d=>d===selected?'rgba(232,189,98,.78)': 'rgba(24,92,130,.20)')
+ .polygonSideColor(()=> 'rgba(60,125,160,.12)')
+ .polygonStrokeColor(()=> 'rgba(130,190,220,.62)')
+ .onPolygonClick((poly)=>{selected=poly;document.getElementById('selectedCountry').innerHTML='کشور انتخاب‌شده: <span>'+countryName(poly)+'</span>';globe.polygonsData(countries);toast('کشور انتخاب شد: '+countryName(poly));});
+let countries=[],selected=null;
+function countryName(d){return d.properties?.name||'کشور ناشناس'}
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+ .then(r=>r.json()).then(data=>{
+   countries=topojson.feature(data,data.objects.countries).features;
+   globe.polygonsData(countries);
+   toast('مرز کشورهای جهان بارگذاری شد');
+ }).catch(()=>toast('بارگذاری مرزها ناموفق بود؛ اتصال اینترنت را بررسی کنید.'));
+const armies=Array.from({length:18},(_,i)=>({lat:(Math.random()*130)-65,lng:(Math.random()*360)-180,size:.45,color:i%3===0?'#e64b4b':'#58aaff'}));
+globe.pointsData(armies).pointAltitude(.012).pointRadius(d=>d.size).pointColor(d=>d.color).pointsMerge(true);
+globe.controls().autoRotate=true;globe.controls().autoRotateSpeed=.35;globe.controls().enableDamping=true;
+globe.pointOfView({lat:20,lng:15,altitude:2.25},0);
+window.addEventListener('resize',()=>globe.width(window.innerWidth).height(window.innerHeight));
+let seconds=1800,timer=null,started=false;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+document.getElementById('startBtn').onclick=()=>{
+ if(started){toast('شبیه‌سازی مسابقه در حال اجراست');return}
+ started=true;document.getElementById('startBtn').textContent='● مسابقه در حال اجرا';
+ timer=setInterval(()=>{if(seconds>0){seconds--;document.getElementById('clock').textContent=fmt(seconds)}else{clearInterval(timer);toast('زمان شبیه‌سازی تمام شد')}} ,1000);
+ toast('شبیه‌سازی ۳۰ دقیقه‌ای آغاز شد');
+};
+document.getElementById('moveBtn').onclick=()=>{globe.controls().autoRotate=false;toast('برای انتخاب مقصد، روی یک کشور دیگر ضربه بزنید؛ حرکت واقعی در نسخه بعدی اضافه می‌شود')};
+document.getElementById('attackBtn').onclick=()=>toast(selected?'حمله آزمایشی به '+countryName(selected)+'؛ نتیجه نبرد هنوز شبیه‌سازی نشده است':'ابتدا یک کشور را روی کره انتخاب کنید');
+document.getElementById('colonizeBtn').onclick=()=>toast(selected?'حالت مستعمره برای '+countryName(selected)+' انتخاب شد (نمایشی)':'ابتدا یک کشور را انتخاب کنید');
+document.getElementById('controlBtn').onclick=()=>toast(selected?'حالت کنترل کامل برای '+countryName(selected)+' انتخاب شد (نمایشی)':'ابتدا یک کشور را انتخاب کنید');
+document.getElementById('resetView').onclick=()=>{globe.pointOfView({lat:20,lng:15,altitude:2.25},900);globe.controls().autoRotate=true};
+document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('show');
+setTimeout(()=>document.getElementById('modal').classList.add('show'),1800);
+</script>
+</body>
+</html>
