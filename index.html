@@ -1,181 +1,97 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#090b1c">
-<title>استاد کلمات | نسخه اول</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090909"><title>استاد کلمات ۲.۰</title>
 <style>
-:root{--bg:#080a18;--panel:#11162d;--panel2:#171e3b;--cyan:#37e7ff;--pink:#ff3bd4;--gold:#ffd76a;--text:#f4f6ff;--muted:#9ba6ca;--green:#57f2a5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#222b59 0,#0b1025 40%,var(--bg) 75%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
-.app{max-width:520px;margin:auto;padding:16px 14px 28px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
-.brand{font-size:23px;font-weight:900;letter-spacing:-1px;text-shadow:0 0 16px #36dfff}
-.brand span{color:var(--pink)}
-.pill{background:#151c38;border:1px solid #29365f;border-radius:20px;padding:8px 12px;color:var(--gold);font-size:13px;white-space:nowrap}
-.hero{background:linear-gradient(135deg,#171e40,#10152b);border:1px solid #2a3868;border-radius:22px;padding:16px;box-shadow:0 12px 35px #0006,inset 0 0 25px #243a7a22}
-.levelrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.level{font-size:17px;font-weight:bold}.level b{color:var(--cyan);font-size:23px}
-.progress{height:8px;background:#080d20;border-radius:20px;overflow:hidden;margin-top:12px;border:1px solid #27345b}
-.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 12px var(--cyan);transition:width .3s}
-.status{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:7px}
-.board{margin-top:16px;background:linear-gradient(160deg,#121a37,#0d132a);border:1px solid #26345d;border-radius:22px;padding:15px;min-height:220px}
-.boardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.boardhead strong{font-size:15px}.tag{font-size:11px;color:var(--cyan);border:1px solid #28617a;padding:5px 8px;border-radius:20px}
-.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:44px;margin:12px 0 16px}
-.slot{min-width:37px;height:42px;border-radius:10px;background:#20294a;border:1px dashed #52618c;display:grid;place-items:center;font-size:20px;color:var(--cyan)}
-.slot.filled{border-style:solid;border-color:#2d9cb2;background:#123448;box-shadow:0 0 12px #22cfff22}
-.words{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
-.word{min-width:88px;padding:9px 12px;text-align:center;border-radius:10px;background:#0b1125;border:1px solid #2a355b;color:#9eacd2;font-size:14px;letter-spacing:1px}
-.word.done{color:var(--green);border-color:#267d68;background:#102d2b;text-shadow:0 0 9px #57f2a555}
-.wheelwrap{display:flex;justify-content:center;align-items:center;margin:20px auto 15px;position:relative;width:280px;height:230px}
-.wheel{width:230px;height:210px;border-radius:50%;border:1px solid #29446c;background:radial-gradient(circle,#17294a 0,#10172e 64%,#0b1024 70%);box-shadow:0 0 25px #0bdfff18,inset 0 0 28px #273c7822;position:relative}
-.letter{position:absolute;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#283d68,#172544);border:1px solid #4b76a8;color:white;font-size:23px;font-weight:bold;box-shadow:0 4px 14px #0008,0 0 12px #22cfff22;transform:translate(-50%,-50%)}
-.letter:active{background:linear-gradient(145deg,#17617a,#26345e);box-shadow:0 0 18px var(--cyan)}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.action{padding:12px 7px;border-radius:13px;background:#1a2344;border:1px solid #344675;font-size:13px}
-.action.primary{background:linear-gradient(100deg,#087d9a,#5540a4);border:1px solid #58e8ff;box-shadow:0 0 17px #1bcfff22;font-weight:bold}
-.action:disabled{opacity:.35}
-.message{min-height:24px;text-align:center;color:var(--gold);font-size:13px;margin:12px 0 4px}
-.extras{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.extra{background:#131a34;border:1px solid #28375e;border-radius:15px;padding:12px;text-align:right}
-.extra b{display:block;font-size:13px;margin-bottom:5px}.extra small{color:var(--muted);font-size:11px}
-.modal{position:fixed;inset:0;background:#030511d9;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
-.modal.show{display:flex}.modalbox{width:min(390px,100%);background:linear-gradient(145deg,#1b2550,#10162e);border:1px solid #4b6ba3;border-radius:22px;padding:23px;text-align:center;box-shadow:0 0 40px #16cfff33}
-.modalbox h2{color:var(--gold);margin:0 0 10px}.modalbox p{color:#c7d0ed;line-height:1.9;font-size:14px}
-.modalbox button{background:linear-gradient(90deg,#087d9a,#7444a5);padding:12px 22px;border-radius:12px;margin-top:8px}
-.footer{text-align:center;color:#66749c;font-size:10px;margin-top:18px}
-@media(max-width:360px){.wheelwrap{transform:scale(.92);margin:12px auto}.brand{font-size:20px}.action{font-size:12px}}
-</style>
-</head>
-<body>
-<div class="app">
- <div class="top"><div class="brand">استاد <span>کلمات</span></div><div class="pill">🪙 <b id="coins">100</b></div></div>
- <section class="hero">
-  <div class="levelrow"><div class="level">مرحله <b id="level">۱</b> از ۵۰۰</div><div class="pill" id="rank">⚡ شروع ماجرا</div></div>
-  <div class="progress"><i id="bar"></i></div>
-  <div class="status"><span id="found">۰ کلمه پیدا شده</span><span id="percent">۰٪</span></div>
- </section>
- <section class="board">
-  <div class="boardhead"><strong>کلمه‌ها رو پیدا کن</strong><span class="tag" id="mode">🧩 معمای عادی</span></div>
-  <div class="words" id="words"></div>
-  <div class="slots" id="slots"></div>
-  <div class="message" id="message">حروف رو انتخاب کن و کلمه بساز!</div>
- </section>
- <div class="wheelwrap"><div class="wheel" id="wheel"></div></div>
- <div class="actions">
-  <button class="action" id="shuffle">🔀 جابه‌جایی</button>
-  <button class="action primary" id="submit">بررسی کلمه</button>
-  <button class="action" id="erase">⌫ پاک کردن</button>
+:root{--bg:#080808;--panel:#151313;--panel2:#201919;--red:#f04438;--red2:#a91f1b;--gold:#f6c85f;--gold2:#9b6b22;--cream:#fff2d1;--muted:#b9a99a;--green:#73d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#54201a 0,#1b1010 28%,#090909 68%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}.app{max-width:520px;margin:auto;padding:14px 13px 28px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.brand{font-weight:1000;font-size:23px;text-shadow:0 2px 15px #e13b2d88}.brand span{color:var(--gold)}.topright{display:flex;gap:7px}.chip{background:linear-gradient(145deg,#2c2118,#15100e);border:1px solid #79552a;border-radius:20px;padding:8px 11px;color:var(--gold);font-size:12px}.iconbtn{width:39px;height:39px;border-radius:12px;background:#211817;border:1px solid #59312a;font-size:17px}
+.panel{background:linear-gradient(145deg,#211817,#121010);border:1px solid #59352b;border-radius:20px;box-shadow:0 10px 28px #0008,inset 0 1px #ffffff08}.screen{display:none}.screen.active{display:block}.homehero{padding:18px;text-align:center;position:relative;overflow:hidden}.homehero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d59b3c22;border-radius:50%;left:-70px;top:-95px;box-shadow:0 0 0 18px #d59b3c0c,0 0 0 38px #d59b3c08}.master{font-size:58px;line-height:1.2;filter:drop-shadow(0 5px 12px #f4bb4c33)}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1px}.homehero h1{font-size:25px;margin:6px 0}.homehero p{color:var(--muted);font-size:12px;line-height:1.9;margin:6px auto 15px;max-width:300px}.goldbtn{background:linear-gradient(100deg,#a91f1b,#e14b32 55%,#a91f1b);border:1px solid #f47c4c;border-radius:14px;padding:14px 20px;font-weight:bold;box-shadow:0 6px 18px #b72b1d44}.goldbtn:active,.navbtn:active,.tile:active{transform:scale(.98)}.secondary{background:#251a17;border:1px solid #76502b;border-radius:12px;padding:11px;color:var(--gold)}.homegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.tile{background:linear-gradient(145deg,#211a18,#151111);border:1px solid #52352b;border-radius:15px;padding:13px;text-align:right;min-height:85px}.tile .emoji{font-size:23px;display:block;margin-bottom:7px}.tile b{font-size:13px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 9px;font-size:14px}.sectiontitle span{color:var(--gold);font-size:11px}.daily{padding:13px;display:flex;align-items:center;gap:12px}.daily .big{font-size:28px}.daily p{margin:3px 0;color:var(--muted);font-size:11px}.daily button{margin-right:auto;white-space:nowrap;padding:9px 10px;font-size:11px}
+.gamehead{padding:14px;margin-bottom:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.leveltxt{font-weight:bold;font-size:16px}.leveltxt strong{color:var(--gold);font-size:22px}.progress{height:7px;background:#080707;border-radius:20px;margin-top:11px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#b92520,#f5bd52);box-shadow:0 0 10px #ed4d35;transition:width .25s}.muted{color:var(--muted);font-size:11px}.gameboard{padding:14px;min-height:205px}.targetwords{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:14px 0}.target{min-width:72px;text-align:center;padding:9px 7px;border-radius:9px;background:#0d0b0b;border:1px solid #493027;color:#9c897a;font-size:13px}.target.done{color:var(--green);border-color:#397e55;background:#102018}.target .blank{letter-spacing:2px;color:#786354}.answer{min-height:45px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:8px 0}.answer span{width:34px;height:39px;display:grid;place-items:center;background:#2c1a17;border:1px solid #9a4a31;border-radius:9px;color:var(--gold);font-size:20px}.answer span.empty{border-style:dashed;background:#130f0e;color:#614b3b}.msg{min-height:24px;text-align:center;color:var(--gold);font-size:12px;margin:5px 0}.letters{width:250px;height:220px;position:relative;margin:8px auto 12px;border-radius:50%;background:radial-gradient(circle,#2a1c17 0,#17100f 62%,#0b0909 68%);border:1px solid #71412c;box-shadow:inset 0 0 30px #a33b2222,0 0 25px #000}.letter{position:absolute;transform:translate(-50%,-50%);width:53px;height:53px;border-radius:50%;background:linear-gradient(145deg,#503022,#251713);border:1px solid #d18d43;color:#fff0d0;font-size:23px;font-weight:bold;box-shadow:0 4px 10px #0009,0 0 12px #e8a43c18}.letter.selected{background:linear-gradient(145deg,#a52b23,#5c1715);border:2px solid var(--gold);box-shadow:0 0 18px #ef5c32aa;color:#fff}.letter:disabled{opacity:.27;filter:grayscale(1)}.gameactions{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.gameactions button{padding:12px 5px;font-size:12px;border-radius:12px}.thinbtn{background:#211715;border:1px solid #63402c}.checkbtn{background:linear-gradient(100deg,#9d211c,#e04a30);border:1px solid #f1844c;font-weight:bold}.bottomnav{position:sticky;bottom:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:17px;padding:7px;background:#100d0deF;border:1px solid #513329;border-radius:17px;backdrop-filter:blur(12px)}.navbtn{background:transparent;color:#9f8c7e;padding:8px 3px;border-radius:11px;font-size:10px}.navbtn span{display:block;font-size:19px;margin-bottom:4px}.navbtn.active{background:#3a1c18;color:var(--gold);border:1px solid #7e3b2b}
+.maplist{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:13px}.stage{aspect-ratio:1;border-radius:12px;background:#1a1412;border:1px solid #52372b;color:#b9a99a;font-weight:bold}.stage.done{background:#173021;border-color:#4c9568;color:#8ee0a9}.stage.current{background:linear-gradient(145deg,#9f251e,#e0a13c);color:white;border-color:#ffd36c;box-shadow:0 0 13px #e3482f66}.stage:disabled{opacity:.38}.region{padding:13px;margin-bottom:10px}.region h3{margin:0 0 5px;font-size:14px;color:var(--gold)}.region p{margin:0;color:var(--muted);font-size:11px}
+.shopgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.shopitem{padding:16px;text-align:center}.shopitem .emoji{font-size:32px}.shopitem h3{font-size:14px;margin:8px}.shopitem p{color:var(--muted);font-size:11px;min-height:30px}.profile{padding:20px;text-align:center}.avatar{font-size:58px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{padding:12px 5px;background:#130f0e;border:1px solid #4b3027;border-radius:12px}.stat b{display:block;color:var(--gold);font-size:18px}.stat small{color:var(--muted);font-size:10px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modalbox{max-width:360px;width:100%;padding:22px;text-align:center;background:linear-gradient(145deg,#2a1a16,#120d0c);border:1px solid #bd7d3b;border-radius:20px;box-shadow:0 0 40px #d43a2533}.modalbox .em{font-size:48px}.modalbox h2{color:var(--gold);margin:8px}.modalbox p{color:#d3c0a8;font-size:13px;line-height:1.9}.modalbox button{margin-top:8px}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#2c1b15;border:1px solid #9b6534;color:var(--gold);padding:10px 15px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;white-space:nowrap}.toast.show{opacity:1}
+@media(max-width:360px){.brand{font-size:19px}.letters{transform:scale(.92);margin:-1px auto}.homehero h1{font-size:22px}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand">استاد <span>کلمات</span> <small style="font-size:9px;color:#b89a7b">۲.۰</small></div><div class="topright"><div class="chip">🪙 <b id="coinTop">۱۰۰</b></div><button class="iconbtn" id="settingsBtn">⚙️</button></div></header>
+
+<section class="screen active" id="home">
+ <div class="panel homehero"><div class="master">🧙🏻‍♂️</div><div class="eyebrow">آکادمی واژه‌ها</div><h1>به آکادمی خوش اومدی!</h1><p>استاد پیر، راز ۵۰۰ مرحله را پنهان کرده. با هوش و دقتت همه واژه‌ها را پیدا کن.</p><button class="goldbtn" id="continueBtn">▶ ادامه ماجراجویی</button></div>
+ <div class="homegrid">
+  <button class="tile" data-screen="map"><span class="emoji">🗺️</span><b>نقشه مراحل</b><small>۵۰۰ چالش در ۱۰ سرزمین</small></button>
+  <button class="tile" data-screen="shop"><span class="emoji">🏪</span><b>بازارچه سکه</b><small>راهنما و ابزار کمکی</small></button>
+  <button class="tile" id="dailyBtn"><span class="emoji">🎁</span><b>جایزه روزانه</b><small>هر روز یک هدیه تازه</small></button>
+  <button class="tile" id="missionBtn"><span class="emoji">📜</span><b>مأموریت‌ها</b><small>چالش‌های کوچک و جایزه</small></button>
  </div>
- <div class="extras">
-  <div class="extra"><b>💡 راهنمایی</b><small>یک کلمه رو آشکار کن</small><button class="action" id="hint" style="width:100%;margin-top:9px">۳۰ 🪙 استفاده</button></div>
-  <div class="extra"><b>🎁 صندوق جایزه</b><small id="chestText">هر ۱۰ مرحله یک جایزه</small><button class="action" id="chest" style="width:100%;margin-top:9px">باز کردن صندوق</button></div>
- </div>
- <div class="footer">استاد کلمات • نسخه آزمایشی ۱.۰ • پیشرفت روی همین دستگاه ذخیره می‌شود</div>
-</div>
-<div class="modal" id="modal"><div class="modalbox"><h2 id="modalTitle">آفرین!</h2><p id="modalText"></p><button id="modalBtn">ادامه</button></div></div>
+ <div class="sectiontitle">پیام استاد <span>راهنمای آکادمی</span></div>
+ <div class="panel daily"><div class="big">🧙🏻‍♂️</div><div><b style="font-size:13px">«هر حرف، کلیدی برای یک راز است.»</b><p>آرام فکر کن؛ عجله همیشه جواب نیست.</p></div></div>
+</section>
+
+<section class="screen" id="game">
+ <div class="panel gamehead"><div class="row"><button class="secondary" id="backHome">⌂ خانه</button><div class="leveltxt">مرحله <strong id="levelNo">۱</strong><span class="muted"> / ۵۰۰</span></div><div class="chip">🪙 <b id="coinGame">۱۰۰</b></div></div><div class="progress"><i id="progressBar"></i></div><div class="row" style="margin-top:7px"><span class="muted" id="regionName">سرزمین آغاز</span><span class="muted" id="foundCount">۰ / ۴ کلمه</span></div></div>
+ <div class="panel gameboard"><div class="row"><b style="font-size:14px">واژه‌های پنهان را پیدا کن</b><span class="chip" id="stageType">🧩 عادی</span></div><div class="targetwords" id="targets"></div><div class="answer" id="answer"></div><div class="msg" id="gameMsg">روی حروف به ترتیب ضربه بزن.</div></div>
+ <div class="letters" id="letters"></div>
+ <div class="gameactions"><button class="thinbtn" id="shuffleBtn">🔀 چرخش حروف</button><button class="checkbtn" id="checkBtn">بررسی واژه ✓</button><button class="thinbtn" id="clearBtn">پاک کردن ⌫</button></div>
+ <div class="homegrid" style="margin-top:10px"><button class="tile" id="hintBtn"><span class="emoji">💡</span><b>راهنمای استاد</b><small>۳۰ سکه</small></button><button class="tile" id="skipBtn"><span class="emoji">⏭️</span><b>رد کردن مرحله</b><small>۱۰۰ سکه</small></button></div>
+</section>
+
+<section class="screen" id="map"><div class="sectiontitle">نقشه آکادمی <span id="mapProgress">۰ / ۵۰۰</span></div><div id="regions"></div></section>
+<section class="screen" id="shop"><div class="sectiontitle">بازارچه استاد <span>ابزارهای کمکی</span></div><div class="shopgrid">
+ <div class="panel shopitem"><div class="emoji">💡</div><h3>راهنمای کوچک</h3><p>یک واژه را آشکار می‌کند.</p><button class="secondary buy" data-item="hint">۳۰ 🪙</button></div>
+ <div class="panel shopitem"><div class="emoji">🪙</div><h3>کیسه سکه</h3><p>۵۰ سکه رایگان آزمایشی.</p><button class="secondary buy" data-item="coins">دریافت هدیه</button></div>
+ <div class="panel shopitem"><div class="emoji">🧭</div><h3>قطب‌نمای استاد</h3><p>حرف اول یک واژه را نشان می‌دهد.</p><button class="secondary buy" data-item="compass">۲۰ 🪙</button></div>
+ <div class="panel shopitem"><div class="emoji">🛡️</div><h3>سپر اشتباه</h3><p>برای یک اشتباه جریمه نمی‌گیری.</p><button class="secondary buy" data-item="shield">۲۵ 🪙</button></div>
+ </div><p class="muted" style="text-align:center;line-height:1.8">این نسخه آزمایشی است؛ خریدها با سکه‌های داخل بازی انجام می‌شوند و پرداخت واقعی ندارد.</p></section>
+<section class="screen" id="profile"><div class="panel profile"><div class="avatar">🧙🏻‍♂️</div><h2 style="color:var(--gold);margin:5px">شاگرد آکادمی</h2><p class="muted">راه دانایی از یک واژه شروع می‌شود.</p><div class="stats"><div class="stat"><b id="statLevel">۱</b><small>مرحله</small></div><div class="stat"><b id="statCoins">۱۰۰</b><small>سکه</small></div><div class="stat"><b id="statWords">۰</b><small>واژه کشف‌شده</small></div></div></div><div class="sectiontitle">تنظیمات بازی</div><div class="panel" style="padding:14px;display:grid;gap:10px"><button class="secondary" id="soundBtn">🔊 صدا: روشن</button><button class="secondary" id="resetBtn">🗑️ پاک کردن پیشرفت بازی</button></div></section>
+
+<nav class="bottomnav"><button class="navbtn active" data-screen="home"><span>🏠</span>خانه</button><button class="navbtn" data-screen="map"><span>🗺️</span>مراحل</button><button class="navbtn" data-screen="shop"><span>🏪</span>بازارچه</button><button class="navbtn" data-screen="profile"><span>👤</span>پروفایل</button></nav>
+</main><div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modalbox"><div class="em" id="modalEmoji">🏆</div><h2 id="modalTitle">آفرین!</h2><p id="modalText"></p><button class="goldbtn" id="modalOk">ادامه</button></div></div>
 <script>
-const puzzles=[
- {l:"باران",w:["باران","آبان","ناب","ران","بار"]},
- {l:"کتاب",w:["کتاب","بات","تاب","کاب","باک"]},
- {l:"مدرسه",w:["مدرسه","درس","مرد","سرد","رسم"]},
- {l:"دوستی",w:["دوستی","سود","دوس","توس","دود"]},
- {l:"ستاره",w:["ستاره","ستار","تار","راس","سار"]},
- {l:"پرنده",w:["پرنده","پر","دپر","در","پدر"]},
- {l:"بهار",w:["بهار","ابر","بار","راه","هر"]},
- {l:"شکلات",w:["شکلات","شال","کاش","لاش","تلاش"]},
- {l:"دریا",w:["دریا","یار","دار","دیر","ریا"]},
- {l:"گلدان",w:["گلدان","دال","دنگ","گال","دان"]},
- {l:"پنجره",w:["پنجره","پنجر","پر","جر","نر"]},
- {l:"آسمان",w:["آسمان","مانا","نام","سام","آسا"]},
- {l:"خورشید",w:["خورشید","خور","شیر","دور","خیر"]},
- {l:"گلستان",w:["گلستان","گل","سنگ","سال","نگاه"]},
- {l:"بازیکن",w:["بازیکن","باز","بازی","نیک","کین"]},
- {l:"مهربان",w:["مهربان","مهر","بهر","بهار","رام"]},
- {l:"دانشجو",w:["دانشجو","دانش","جان","دوش","شاد"]},
- {l:"آرامش",w:["آرامش","آرام","رام","مار","شام"]},
- {l:"شیرینی",w:["شیرینی","شیر","نی","رین","شینی"]},
- {l:"کامپیوتر",w:["کامپیوتر","کام","یار","تیر","موتور"]},
- {l:"ستون",w:["ستون","تون","سوت","نوت","تو"]},
- {l:"چراغ",w:["چراغ","چار","غار","راغ","را"]},
- {l:"آینه",w:["آینه","آنی","نای","این","نی"]},
- {l:"قلمدان",w:["قلمدان","قلم","قدم","دلم","مان"]},
- {l:"نقاشی",w:["نقاشی","نقش","قاش","شاق","آشی"]},
- {l:"مسافر",w:["مسافر","سفر","فرس","مار","سر"]},
- {l:"آفتاب",w:["آفتاب","تاب","بات","آب","فتا"]},
- {l:"فرشید",w:["فرشید","شیر","دیر","فرد","شید"]},
- {l:"کارگاه",w:["کارگاه","کار","راه","گاه","گارا"]},
- {l:"زندگی",w:["زندگی","زند","زندگ","گی","دین"]},
- {l:"گنجشک",w:["گنجشک","گنج","شک","جنگ","کج"]},
- {l:"پروانه",w:["پروانه","پرو","نوار","روان","نور"]},
- {l:"خاطره",w:["خاطره","خطر","تار","خار","ره"]},
- {l:"آزادی",w:["آزادی","آزاد","زیاد","آری","دیر"]},
- {l:"نارنج",w:["نارنج","نار","رنج","جان","ران"]},
- {l:"پنیر",w:["پنیر","پیر","نیر","پر","نی"]},
- {l:"هندوانه",w:["هندوانه","هند","دانه","نهاد","وان"]},
- {l:"آبشار",w:["آبشار","آب","بار","شار","یار"]},
- {l:"موسیقی",w:["موسیقی","موسی","سوق","سیم","قوس"]},
- {l:"فرهنگ",w:["فرهنگ","فر","رنگ","هنر","نفر"]},
- {l:"آتش",w:["آتش","تش","شت","تا","آش"]},
- {l:"دستگاه",w:["دستگاه","دست","گاه","شاد","داد"]},
- {l:"پاییز",w:["پاییز","پای","پیز","زیپ","یاد"]},
- {l:"بهشت",w:["بهشت","شت","به","تب","شب"]},
- {l:"کوهستان",w:["کوهستان","کوه","ستان","توان","هوا"]},
- {l:"مبارزه",w:["مبارزه","باز","مرد","راز","زبر"]},
- {l:"خوشحال",w:["خوشحال","خوش","حال","خال","شال"]},
- {l:"پیشرفت",w:["پیشرفت","پیش","رفت","شیر","فیش"]},
- {l:"قهرمان",w:["قهرمان","قهر","مهر","رام","مان"]},
- {l:"دانایی",w:["دانایی","دانا","آنی","یاد","دین"]}
+const $=id=>document.getElementById(id), fa=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const bank=[
+["باران",["باران","آبان","ناب","ران"]],["کتاب",["کتاب","تاب","بات","باک"]],["مدرسه",["مدرسه","درس","مرد","سرد"]],["دوستی",["دوستی","سود","دود","دوس"]],["ستاره",["ستاره","تار","راس","سار"]],["پرنده",["پرنده","پر","پدر","در"]],["بهار",["بهار","ابر","بار","راه"]],["شکلات",["شکلات","شال","کاش","لاش"]],["دریا",["دریا","یار","دار","دیر"]],["گلدان",["گلدان","دال","گال","دان"]],["پنجره",["پنجره","پر","جر","نر"]],["آسمان",["آسمان","نام","سام","آسا"]],["خورشید",["خورشید","خور","شیر","دور"]],["گلستان",["گلستان","گل","سنگ","سال"]],["بازیکن",["بازیکن","باز","بازی","نیک"]],["مهربان",["مهربان","مهر","بهر","رام"]],["دانشجو",["دانشجو","دانش","جان","شاد"]],["آرامش",["آرامش","آرام","رام","شام"]],["شیرینی",["شیرینی","شیر","نی","رین"]],["کامپیوتر",["کامپیوتر","کام","تیر","موتور"]],["ستون",["ستون","تون","سوت","نوت"]],["چراغ",["چراغ","چار","غار","راغ"]],["آینه",["آینه","آنی","نای","این"]],["قلمدان",["قلمدان","قلم","قدم","دلم"]],["نقاشی",["نقاشی","نقش","قاش","آشی"]],["مسافر",["مسافر","سفر","مار","سر"]],["آفتاب",["آفتاب","تاب","آب","فتا"]],["کارگاه",["کارگاه","کار","راه","گاه"]],["زندگی",["زندگی","زند","دین","گی"]],["گنجشک",["گنجشک","گنج","جنگ","کج"]],["پروانه",["پروانه","پرو","نوار","روان"]],["خاطره",["خاطره","خطر","تار","خار"]],["آزادی",["آزادی","آزاد","زیاد","دیر"]],["نارنج",["نارنج","نار","رنج","جان"]],["پنیر",["پنیر","پیر","پر","نی"]],["هندوانه",["هندوانه","هند","دانه","نهاد"]],["آبشار",["آبشار","آب","بار","شار"]],["موسیقی",["موسیقی","موسی","سیم","قوس"]],["فرهنگ",["فرهنگ","فر","رنگ","نفر"]],["آتش",["آتش","آش","تا","شت"]],["دستگاه",["دستگاه","دست","گاه","داد"]],["پاییز",["پاییز","پای","زیپ","یاد"]],["بهشت",["بهشت","به","شب","تب"]],["کوهستان",["کوهستان","کوه","توان","هوا"]],["مبارزه",["مبارزه","باز","راز","زبر"]],["خوشحال",["خوشحال","خوش","حال","شال"]],["پیشرفت",["پیشرفت","پیش","رفت","شیر"]],["قهرمان",["قهرمان","قهر","مهر","رام"]],["دانایی",["دانایی","دانا","آنی","یاد"]]
 ];
-const fa=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-let level=1,coins=100,found=[],selected=[],usedChest=0;
-try{const s=JSON.parse(localStorage.getItem("ostadKalematSave")||"{}");level=Math.min(500,Math.max(1,s.level||1));coins=s.coins??100;usedChest=s.usedChest||0;}catch(e){}
-const $=id=>document.getElementById(id);
-function puzzle(){return puzzles[(level-1)%puzzles.length]}
-function save(){localStorage.setItem("ostadKalematSave",JSON.stringify({level,coins,usedChest}))}
-function shuffled(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function render(){
- const p=puzzle();$("level").textContent=fa(level);$("coins").textContent=fa(coins);
- $("rank").textContent=level<51?"⚡ شروع ماجرا":level<201?"🔥 کلمه‌باز حرفه‌ای":level<401?"💎 استاد کلمات":"👑 افسانه کلمات";
- $("bar").style.width=((level-1)/500*100)+"%";$("percent").textContent=fa(Math.round((level-1)/500*100))+"٪";
- $("found").textContent=fa(found.length)+" کلمه پیدا شده";
- $("mode").textContent=level%10===0?"💣 مرحله زمان‌دار":level%5===0?"🕵️ کلمه مخفی":"🧩 معمای عادی";
- $("words").innerHTML=p.w.map(w=>`<div class="word ${found.includes(w)?"done":""}">${found.includes(w)?w:"ـ ".repeat(Math.max(2,w.length))}</div>`).join("");
- $("wheel").innerHTML="";selected=[];
- let chars=shuffled([...p.l]);let cx=115,cy=105,rx=85,ry=76;
- chars.forEach((c,i)=>{let a=(-Math.PI/2)+(2*Math.PI*i/chars.length);let b=document.createElement("button");b.className="letter";b.textContent=c;b.style.left=(cx+Math.cos(a)*rx)+"px";b.style.top=(cy+Math.sin(a)*ry)+"px";b.onclick=()=>pick(c,b);$("wheel").appendChild(b)});
- drawSlots();$("message").textContent="حروف رو انتخاب کن و کلمه بساز!";
- $("chestText").textContent=level%10===0?"جایزه ویژه این مرحله آماده است!":"هر ۱۰ مرحله یک جایزه";
- $("chest").disabled=level%10!==0||usedChest>=Math.floor(level/10);
+const regions=["دهکده دانایی","باغ واژه‌ها","قلعه سرخ","جنگل رازها","کوهستان حکمت","شهرستان معما","سرزمین آینه‌ها","دشت طلایی","قصر استاد","قله دانایی"];
+let state={level:1,coins:100,solved:[],daily:"",sound:true,bonus:0};
+try{state={...state,...JSON.parse(localStorage.getItem("ostadWords2")||"{}")}}catch(e){}
+state.level=Math.max(1,Math.min(500,state.level||1));state.coins=state.coins??100;
+let found=[],chosen=[],letterOrder=[];
+function save(){localStorage.setItem("ostadWords2",JSON.stringify(state));updateTop()}
+function updateTop(){$("coinTop").textContent=fa(state.coins);$("coinGame").textContent=fa(state.coins);$("statLevel").textContent=fa(state.level);$("statCoins").textContent=fa(state.coins);$("statWords").textContent=fa(state.solved.length);$("mapProgress").textContent=fa(state.level-1)+" / ۵۰۰"}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
+function modal(title,text,emoji="🏆",cb){$("modalTitle").textContent=title;$("modalText").textContent=text;$("modalEmoji").textContent=emoji;$("modal").classList.add("show");$("modalOk").onclick=()=>{$("modal").classList.remove("show");if(cb)cb()}}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));if(id==="map")buildMap();if(id==="profile")updateTop()}
+document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>show(b.dataset.screen));
+function current(){return bank[(state.level-1)%bank.length]}
+function regionIndex(){return Math.floor((state.level-1)/50)}
+function renderGame(){
+ const p=current();found=[];chosen=[];letterOrder=[...p[0]];
+ $("levelNo").textContent=fa(state.level);$("progressBar").style.width=((state.level-1)/500*100)+"%";$("regionName").textContent=regions[regionIndex()];
+ $("stageType").textContent=state.level%10===0?"💣 چالش ویژه":state.level%5===0?"🔎 راز مخفی":"🧩 عادی";
+ $("foundCount").textContent=fa(0)+" / "+fa(p[1].length)+" کلمه";
+ $("targets").innerHTML=p[1].map((w,i)=>`<div class="target" id="target${i}"><span class="blank">${"＿".repeat(Math.min(w.length,5))}</span></div>`).join("");
+ renderAnswer();makeLetters();$("gameMsg").textContent="روی حروف به ترتیب ضربه بزن؛ بعد بررسی واژه را بزن.";
+ updateTop();show("game")
 }
-function pick(c,b){if(selected.length>=puzzle().l.length)return;selected.push(c);b.disabled=true;drawSlots()}
-function drawSlots(){$("slots").innerHTML=Array.from({length:Math.max(3,selected.length)},(_,i)=>`<div class="slot ${selected[i]?"filled":""}">${selected[i]||""}</div>`).join("")}
-function clear(){selected=[];document.querySelectorAll(".letter").forEach(b=>b.disabled=false);drawSlots()}
-function submit(){
- if(!selected.length)return;let w=selected.join("");
- if(puzzle().w.includes(w)&&!found.includes(w)){found.push(w);coins+=5;$("message").textContent="آفرین! ۵ سکه گرفتی ✨";renderKeep();}
- else if(found.includes(w))$("message").textContent="این کلمه رو قبلاً پیدا کردی!";
- else $("message").textContent="نههه! این کلمه نیست، دوباره تلاش کن 😈";
- clear();
- if(found.length===puzzle().w.length)setTimeout(nextLevel,650);
-}
-function renderKeep(){
- $("coins").textContent=fa(coins);$("found").textContent=fa(found.length)+" کلمه پیدا شده";
- $("words").innerHTML=puzzle().w.map(w=>`<div class="word ${found.includes(w)?"done":""}">${found.includes(w)?w:"ـ ".repeat(Math.max(2,w.length))}</div>`).join("");
-}
-function nextLevel(){
- if(level>=500){showModal("تو افسانه‌ای! 👑","هر ۵۰۰ مرحله رو فتح کردی! نسخه اول استاد کلمات رو به پایان رسوندی.","شروع دوباره",()=>{level=1;found=[];coins=100;usedChest=0;save();render()});return}
- level++;found=[];save();render();
- if(level%10===0)showModal("مرحله انفجاری 💣","این مرحله ویژه است! با دقت کلمه‌ها رو پیدا کن. جایزه صندوق هم منتظرته.","بزن بریم",()=>{});
-}
-function showModal(t,p,b,fn){$("modalTitle").textContent=t;$("modalText").textContent=p;$("modalBtn").textContent=b;$("modal").classList.add("show");$("modalBtn").onclick=()=>{$("modal").classList.remove("show");if(fn)fn()}}
-$("submit").onclick=submit;$("erase").onclick=clear;
-$("shuffle").onclick=()=>{let p=puzzle(),wheel=$("wheel");let chars=shuffled([...p.l]);wheel.innerHTML="";let cx=115,cy=105,rx=85,ry=76;chars.forEach((c,i)=>{let a=(-Math.PI/2)+(2*Math.PI*i/chars.length);let b=document.createElement("button");b.className="letter";b.textContent=c;b.style.left=(cx+Math.cos(a)*rx)+"px";b.style.top=(cy+Math.sin(a)*ry)+"px";b.onclick=()=>pick(c,b);wheel.appendChild(b)});clear();$("message").textContent="حروف جابه‌جا شدند 🔀"};
-$("hint").onclick=()=>{let missing=puzzle().w.find(w=>!found.includes(w));if(!missing){$("message").textContent="همه کلمه‌ها پیدا شدن!";return}if(coins<30){$("message").textContent="سکه کافی نداری!";return}coins-=30;found.push(missing);save();renderKeep();$("message").textContent="راهنما: "+missing;if(found.length===puzzle().w.length)setTimeout(nextLevel,650)};
-$("chest").onclick=()=>{if(level%10!==0||usedChest>=Math.floor(level/10))return;let prize=50+Math.floor(Math.random()*51);coins+=prize;usedChest++;save();render();$("message").textContent="صندوق باز شد! "+fa(prize)+" سکه جایزه گرفتی 🎉";};
-render();
-</script>
-</body>
-</html>
+function makeLetters(){const wheel=$("letters");wheel.innerHTML="";let chars=[...letterOrder];let cx=125,cy=110,rx=91,ry=82;chars.forEach((c,i)=>{let a=-Math.PI/2+2*Math.PI*i/chars.length;let b=document.createElement("button");b.className="letter";b.textContent=c;b.style.left=(cx+Math.cos(a)*rx)+"px";b.style.top=(cy+Math.sin(a)*ry)+"px";b.onclick=()=>choose(i,c,b);wheel.appendChild(b)})}
+function choose(i,c,b){if(b.disabled)return;chosen.push({i,c});b.classList.add("selected");b.disabled=true;renderAnswer();$("gameMsg").textContent="ادامه بده..."}
+function renderAnswer(){$("answer").innerHTML=Array.from({length:Math.max(3,chosen.length)},(_,i)=>`<span class="${chosen[i]?"":"empty"}">${chosen[i]?.c||""}</span>`).join("")}
+function clearChoice(){chosen=[];document.querySelectorAll(".letter").forEach(b=>{b.disabled=false;b.classList.remove("selected")});renderAnswer()}
+function checkWord(){if(!chosen.length){toast("اول چند حرف انتخاب کن!");return}let word=chosen.map(x=>x.c).join("");let p=current();if(p[1].includes(word)&&!found.includes(word)){found.push(word);state.solved.push(word);state.coins+=5;let ix=p[1].indexOf(word);$("target"+ix).classList.add("done");$("target"+ix).textContent=word;$("foundCount").textContent=fa(found.length)+" / "+fa(p[1].length)+" کلمه";$("gameMsg").textContent="درست بود! ۵ سکه جایزه گرفتی ✨";save();if(found.length===p[1].length){setTimeout(()=>completeLevel(),550)}}else if(found.includes(word))$("gameMsg").textContent="این واژه را قبلاً پیدا کردی!";else $("gameMsg").textContent="این واژه در جواب‌ها نیست؛ دوباره امتحان کن 😈";clearChoice()}
+function completeLevel(){if(state.level%10===0){state.coins+=30;save();modal("چالش ویژه را بردی!","۳۰ سکه جایزه گرفتی. استاد به پیشرفتت افتخار می‌کند.","👑",advance)}else modal("آفرین، شاگرد دانا!","همه واژه‌ها را پیدا کردی و ۵ سکه برای هر واژه گرفتی.","🏆",advance)}
+function advance(){if(state.level===500){modal("افسانه آکادمی!","تو هر ۵۰۰ مرحله را فتح کردی. به پایان نسخه اول رسیدی!","👑",()=>{state.level=1;state.solved=[];save();renderGame()});return}state.level++;save();renderGame()}
+$("checkBtn").onclick=checkWord;$("clearBtn").onclick=clearChoice;$("shuffleBtn").onclick=()=>{letterOrder=[...letterOrder].sort(()=>Math.random()-.5);makeLetters();clearChoice();toast("حروف جابه‌جا شدند")};
+$("hintBtn").onclick=()=>{let w=current()[1].find(x=>!found.includes(x));if(!w){toast("همه واژه‌ها پیدا شدند");return}if(state.coins<30){toast("سکه کافی نداری");return}state.coins-=30;found.push(w);state.solved.push(w);let ix=current()[1].indexOf(w);$("target"+ix).classList.add("done");$("target"+ix).textContent=w;$("foundCount").textContent=fa(found.length)+" / "+fa(current()[1].length)+" کلمه";save();toast("استاد واژه «"+w+"» را آشکار کرد");if(found.length===current()[1].length)setTimeout(completeLevel,500)};
+$("skipBtn").onclick=()=>{if(state.coins<100){toast("برای رد مرحله ۱۰۰ سکه لازم داری");return}modal("رد کردن مرحله؟","۱۰۰ سکه از دست می‌دهی. مطمئنی؟","⏭️",()=>{state.coins-=100;advance()})};
+function buildMap(){let el=$("regions");el.innerHTML="";for(let r=0;r<10;r++){let start=r*50+1;let box=document.createElement("div");box.className="panel region";box.innerHTML=`<h3>🏰 ${regions[r]}</h3><p>مراحل ${fa(start)} تا ${fa(start+49)}</p><div class="maplist" id="map${r}"></div>`;el.appendChild(box);let grid=box.querySelector(".maplist");for(let j=0;j<50;j++){let n=start+j,b=document.createElement("button");b.className="stage"+(n<state.level?" done":n===state.level?" current":"");b.textContent=fa(n);b.disabled=n>state.level;b.onclick=()=>{state.level=n;save();renderGame()};grid.appendChild(b)}}}
+$("continueBtn").onclick=renderGame;$("backHome").onclick=()=>show("home");
+$("dailyBtn").onclick=()=>{let today=new Date().toLocaleDateString("en-CA");if(state.daily===today){toast("جایزه امروز را قبلاً گرفتی!");return}state.daily=today;state.coins+=25;save();modal("هدیه روزانه!","۲۵ سکه به کیف تو اضافه شد. فردا دوباره سر بزن.","🎁")};
+$("missionBtn").onclick=()=>modal("مأموریت روزانه","سه واژه پیدا کن و ۱۵ سکه جایزه بگیر. (در نسخه بعد مأموریت‌ها پیشرفت زنده خواهند داشت.)","📜");
+document.querySelectorAll(".buy").forEach(b=>b.onclick=()=>{let item=b.dataset.item;if(item==="coins"){state.coins+=50;save();toast("۵۰ سکه هدیه گرفتی!");return}let cost=item==="hint"?30:item==="compass"?20:25;if(state.coins<cost){toast("سکه کافی نداری");return}state.coins-=cost;save();toast("ابزار خریداری شد؛ هنگام بازی از راهنمای استاد استفاده کن.")});
+$("settingsBtn").onclick=()=>show("profile");$("soundBtn").onclick=()=>{state.sound=!state.sound;$("soundBtn").textContent=state.sound?"🔊 صدا: روشن":"🔇 صدا: خاموش";save()};
+$("resetBtn").onclick=()=>modal("پاک کردن پیشرفت؟","تمام مراحل و سکه‌ها از این دستگاه پاک می‌شود. برای شروع دوباره تأیید کن.","⚠️",()=>{state={level:1,coins:100,solved:[],daily:"",sound:true};save();renderGame();show("home")});
+updateTop();$("soundBtn").textContent=state.sound?"🔊 صدا: روشن":"🔇 صدا: خاموش";
+</script></body></html>
