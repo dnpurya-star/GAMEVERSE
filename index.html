@@ -32,16 +32,10 @@ button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;mar
   </div>
   <div class="section-head" id="games"><h2 data-fa="بازی موردعلاقه‌ات را انتخاب کن" data-en="CHOOSE YOUR GAME">بازی موردعلاقه‌ات را انتخاب کن</h2><span>02 GAMES</span></div>
   <div class="game-grid">
-    <button class="game-card ff" onclick="openGame('ff')"><div class="game-symbol">🔥</div><h3>FREE FIRE</h3><p data-fa="سنسی، HUD، هدشات و آموزش‌های حرفه‌ای" data-en="Sensitivity, HUD, headshots and pro guides">سنسی، HUD، هدشات و آموزش‌های حرفه‌ای</p><span class="choose" data-fa="ورود به بخش بازی ←" data-en="OPEN GAME →">ورود به بخش بازی ←</span></button>
-    <button class="game-card cod" onclick="openGame('cod')"><div class="game-symbol">🎯</div><h3>CALL OF DUTY MOBILE</h3><p data-fa="تنظیمات کنترل، اسلحه، مولتی‌پلیر و بتل رویال" data-en="Controls, weapons, Multiplayer and Battle Royale">تنظیمات کنترل، اسلحه، مولتی‌پلیر و بتل رویال</p><span class="choose" data-fa="ورود به بخش بازی ←" data-en="OPEN GAME →">ورود به بخش بازی ←</span></button>
+    <button class="game-card ff" onclick="openGame('ff')"><h3>FREE FIRE</h3><p data-fa="سنسی، HUD، هدشات و آموزش‌های حرفه‌ای" data-en="Sensitivity, HUD, headshots and pro guides">سنسی، HUD، هدشات و آموزش‌های حرفه‌ای</p><span class="choose" data-fa="ورود به بخش بازی ←" data-en="OPEN GAME →">ورود به بخش بازی ←</span></button>
+    <button class="game-card cod" onclick="openGame('cod')"><h3>CALL OF DUTY MOBILE</h3><p data-fa="تنظیمات کنترل، اسلحه، مولتی‌پلیر و بتل رویال" data-en="Controls, weapons, Multiplayer and Battle Royale">تنظیمات کنترل، اسلحه، مولتی‌پلیر و بتل رویال</p><span class="choose" data-fa="ورود به بخش بازی ←" data-en="OPEN GAME →">ورود به بخش بازی ←</span></button>
   </div>
-  <div class="section-head"><h2 data-fa="دسترسی سریع" data-en="QUICK ACCESS">دسترسی سریع</h2><span data-fa="ابزارهای گیمر" data-en="GAMER TOOLS">ابزارهای گیمر</span></div>
-  <div class="quick-grid">
-    <button class="quick" onclick="openGame('ff');openTool('sensi')"><b>🎚️</b><span data-fa="تنظیم سنسی" data-en="Sensitivity">تنظیم سنسی</span></button>
-    <button class="quick" onclick="openGame('ff');openTool('guides')"><b>📚</b><span data-fa="آموزش‌ها" data-en="Tutorials">آموزش‌ها</span></button>
-    <button class="quick" onclick="openGame('cod');openTool('hud')"><b>🕹️</b><span data-fa="راهنمای HUD" data-en="HUD Guide">راهنمای HUD</span></button>
-    <button class="quick" onclick="showToast('به‌زودی در نسخه‌های بعدی')"><b>🏆</b><span data-fa="چالش‌ها" data-en="Challenges">چالش‌ها</span></button>
-  </div>
+
 </section>
 
 <section id="gameView" class="view">
@@ -78,7 +72,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;mar
 <nav class="bottom-nav"><div class="nav-inner">
 <button class="nav-btn active" data-view="homeView" onclick="showView('homeView',this)"><b>⌂</b><span data-fa="خانه" data-en="Home">خانه</span></button>
 <button class="nav-btn" data-view="searchView" onclick="showView('searchView',this)"><b>⌕</b><span data-fa="جستجو" data-en="Search">جستجو</span></button>
-<button class="nav-btn" data-view="gameView" onclick="openGame('ff')"><b>🎮</b><span data-fa="بازی‌ها" data-en="Games">بازی‌ها</span></button>
+
 <button class="nav-btn" data-view="profileView" onclick="showView('profileView',this)"><b>♙</b><span data-fa="پروفایل" data-en="Profile">پروفایل</span></button>
 </div></nav>
 <div class="toast" id="toast"></div>
@@ -117,4 +111,4 @@ function searchGuides(q){let r=document.getElementById('searchResults');if(!q.tr
 function toggleLanguage(){currentLang=currentLang==='fa'?'en':'fa';document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='fa'?'rtl':'ltr';document.getElementById('langBtn').textContent=currentLang==='fa'?'EN':'فا';document.querySelectorAll('[data-fa]').forEach(el=>el.textContent=el.dataset[currentLang]);document.getElementById('gameDesc').textContent=currentLang==='fa'?gameData[currentGame].descFa:gameData[currentGame].descEn;showToast(currentLang==='fa'?'زبان فارسی':'English language')}
 </script>
 </body>
-                                                                                                                               </html>
+</html>
