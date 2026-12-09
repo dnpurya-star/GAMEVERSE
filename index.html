@@ -8,9 +8,9 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 :root{--bg:#080a0f;--panel:rgba(15,19,28,.92);--line:rgba(255,255,255,.1);--red:#f04444;--gold:#e8bd62;--muted:#9ba5b5;--green:#57d69a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 35%,#19202d 0,#090c13 48%,#050609 100%);color:#f4f6fb;font-family:Vazirmatn,Tahoma,sans-serif;overflow:hidden}
-#globeViz{position:fixed;inset:0;z-index:0}
-#globeViz canvas{outline:none}
+*{box-sizing:border-box}html,body{min-height:100%;background:#080a0f}body{margin:0;background:radial-gradient(ellipse at 50% 42%,#182333 0,#0b1019 48%,#050609 100%);color:#f4f6fb;font-family:Vazirmatn,Tahoma,sans-serif;overflow:hidden}
+#globeViz{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 45%,#172638 0,#0a101a 48%,#050609 78%)}
+#globeViz canvas{outline:none;background:transparent!important;display:block}
 .topbar{position:fixed;z-index:3;top:0;left:0;right:0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(4,6,10,.94),rgba(4,6,10,.25));pointer-events:none}
 .brand{pointer-events:auto}.brand strong{display:block;font-size:17px;letter-spacing:1.6px;color:#fff}.brand span{font-size:10px;color:var(--gold);letter-spacing:2px}
 .status{pointer-events:auto;display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);background:rgba(12,16,24,.8);border-radius:999px;padding:7px 11px;font-size:11px;color:#dce3ef;backdrop-filter:blur(12px)}.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:5px;box-shadow:0 0 10px var(--green)}
@@ -29,7 +29,7 @@
 </style>
 </head>
 <body>
-<div id="globeViz"></div>
+<div id="globeViz"></div><div id="globeFallback" style="position:fixed;z-index:0;inset:0;display:grid;place-items:center;pointer-events:none;color:#b9c9dc;font-size:12px;opacity:.0">در حال بارگذاری کره زمین سه‌بعدی…</div>
 <header class="topbar">
   <div class="brand"><strong>WORLD DOMINATION</strong><span>GLOBAL WAR COMMAND</span></div>
   <div class="status"><div class="pill"><i class="dot"></i> سامانه آماده</div><div class="pill">نسخه آزمایشی ۰.۱</div></div>
@@ -93,10 +93,10 @@
 <script>
 const toastEl=document.getElementById('toast');
 function toast(t){toastEl.textContent=t;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),2300)}
-const globe=Globe()(document.getElementById('globeViz'))
+if(typeof Globe!=='function'){toast('کتابخانه کره سه‌بعدی بارگذاری نشد؛ اینترنت یا فیلترشکن را بررسی کنید.');throw new Error('Globe.gl unavailable');}\nconst globe=Globe()(document.getElementById('globeViz'))
  .globeImageUrl('//unpkg.com/three-globe/example/img/earth-night.jpg')
  .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
- .backgroundColor('rgba(0,0,0,0)')
+ .backgroundColor('#080a0f')
  .showAtmosphere(true).atmosphereColor('#a83a45').atmosphereAltitude(.19)
  .polygonAltitude(d=>d===selected?0.035:0.008)
  .polygonCapColor(d=>d===selected?'rgba(232,189,98,.78)': 'rgba(24,92,130,.20)')
